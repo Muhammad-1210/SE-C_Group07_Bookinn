@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="cSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#132233"/>
+      <stop offset="100%" stop-color="#335370"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="390" fill="url(#cSky)"/>
+  <!-- Modern Luxury City Hotel Tower -->
+  <rect x="190" y="75" width="420" height="315" rx="6" fill="#203142"/>
+  <rect x="210" y="95" width="380" height="275" fill="#2c4358"/>
+  <!-- Lit Windows Grid -->
+  <g fill="#f7d08a" opacity="0.88">
+    <rect x="230" y="115" width="52" height="28" rx="2"/><rect x="302" y="115" width="52" height="28" rx="2"/>
+    <rect x="374" y="115" width="52" height="28" rx="2"/><rect x="446" y="115" width="52" height="28" rx="2"/>
+    <rect x="518" y="115" width="52" height="28" rx="2"/>
+    <rect x="230" y="160" width="52" height="28" rx="2"/><rect x="302" y="160" width="52" height="28" rx="2"/>
+    <rect x="374" y="160" width="52" height="28" rx="2"/><rect x="446" y="160" width="52" height="28" rx="2"/>
+    <rect x="518" y="160" width="52" height="28" rx="2"/>
+    <rect x="230" y="205" width="52" height="28" rx="2"/><rect x="302" y="205" width="52" height="28" rx="2"/>
+    <rect x="374" y="205" width="52" height="28" rx="2"/><rect x="446" y="205" width="52" height="28" rx="2"/>
+    <rect x="518" y="205" width="52" height="28" rx="2"/>
+    <rect x="230" y="250" width="52" height="28" rx="2"/><rect x="302" y="250" width="52" height="28" rx="2"/>
+    <rect x="374" y="250" width="52" height="28" rx="2"/><rect x="446" y="250" width="52" height="28" rx="2"/>
+    <rect x="518" y="250" width="52" height="28" rx="2"/>
+  </g>
+  <!-- Grand Canopy Entrance -->
+  <rect x="275" y="305" width="250" height="14" fill="#b88c3e"/>
+  <rect x="315" y="319" width="170" height="71" fill="#fde3a7" opacity="0.9"/>
+  <rect y="390" width="800" height="110" fill="#18222c"/>
+  <rect x="140" y="405" width="520" height="14" fill="#2e3f4f"/>
+</svg>

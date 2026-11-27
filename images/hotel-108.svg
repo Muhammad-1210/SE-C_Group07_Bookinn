@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3e50"/>
+      <stop offset="100%" stop-color="#7f95a3"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="390" fill="url(#bSky)"/>
+  <!-- Chic Urban Boutique Hotel -->
+  <rect x="135" y="115" width="530" height="275" fill="#f3eee6"/>
+  <rect x="135" y="115" width="530" height="16" fill="#0f1e2e"/>
+  <!-- Minimalist Balcony Windows -->
+  <g fill="#2b3f52">
+    <rect x="170" y="155" width="90" height="68" rx="4"/>
+    <rect x="285" y="155" width="90" height="68" rx="4"/>
+    <rect x="425" y="155" width="90" height="68" rx="4"/>
+    <rect x="540" y="155" width="90" height="68" rx="4"/>
+    <rect x="170" y="248" width="90" height="68" rx="4"/>
+    <rect x="285" y="248" width="90" height="68" rx="4"/>
+    <rect x="425" y="248" width="90" height="68" rx="4"/>
+    <rect x="540" y="248" width="90" height="68" rx="4"/>
+  </g>
+  <g fill="#f6cf83" opacity="0.82">
+    <rect x="178" y="163" width="74" height="52"/>
+    <rect x="293" y="163" width="74" height="52"/>
+    <rect x="433" y="163" width="74" height="52"/>
+    <rect x="548" y="163" width="74" height="52"/>
+    <rect x="178" y="256" width="74" height="52"/>
+    <rect x="433" y="256" width="74" height="52"/>
+  </g>
+  <!-- Boutique Entrance & Landscaping -->
+  <rect x="355" y="328" width="90" height="62" fill="#b88c3e"/>
+  <rect y="390" width="800" height="110" fill="#d8d1c5"/>
+  <circle cx="115" cy="360" r="35" fill="#3a5a40"/>
+  <circle cx="685" cy="360" r="35" fill="#3a5a40"/>
+</svg>

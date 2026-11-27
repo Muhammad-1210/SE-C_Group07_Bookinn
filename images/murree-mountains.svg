@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="mSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a2c3e"/>
+      <stop offset="60%" stop-color="#5d7b8c"/>
+      <stop offset="100%" stop-color="#e5b887"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#mSky)"/>
+  <circle cx="560" cy="185" r="52" fill="#fce4b8" opacity="0.75"/>
+  <!-- Layered Misty Pine Mountains -->
+  <path d="M0 320 L110 215 L240 275 L390 190 L530 265 L690 205 L800 265 L800 500 L0 500 Z" fill="#2c444e"/>
+  <path d="M0 345 Q220 290 420 335 T800 310 L800 500 L0 500 Z" fill="#ffffff" opacity="0.16"/>
+  <path d="M0 365 L140 280 L280 335 L460 255 L630 330 L800 280 L800 500 L0 500 Z" fill="#1e353d"/>
+  <path d="M0 420 L180 355 L350 405 L540 340 L720 395 L800 365 L800 500 L0 500 Z" fill="#112228"/>
+  <!-- Foreground Pine Silhouettes -->
+  <g fill="#0b171b">
+    <polygon points="75,500 105,345 135,500"/>
+    <polygon points="145,500 180,320 215,500"/>
+    <polygon points="225,500 250,375 275,500"/>
+    <polygon points="595,500 630,335 665,500"/>
+    <polygon points="675,500 715,310 755,500"/>
+  </g>
+</svg>

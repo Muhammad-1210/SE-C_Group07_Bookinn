@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="conSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#172836"/>
+      <stop offset="100%" stop-color="#587487"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#conSky)"/>
+  <!-- Background Mountain Ridge -->
+  <path d="M0 320 L180 205 L380 290 L610 190 L800 285 L800 500 L0 500 Z" fill="#1e363e"/>
+  <!-- Alpine Timber & Stone Lodge -->
+  <rect x="160" y="195" width="480" height="190" fill="#8b6b4c"/>
+  <polygon points="130,195 400,110 670,195" fill="#23313d"/>
+  <g fill="#f8d288">
+    <rect x="200" y="220" width="72" height="44" rx="3"/>
+    <rect x="310" y="220" width="72" height="44" rx="3"/>
+    <rect x="420" y="220" width="72" height="44" rx="3"/>
+    <rect x="530" y="220" width="72" height="44" rx="3"/>
+    <rect x="200" y="295" width="72" height="55" rx="3"/>
+    <rect x="530" y="295" width="72" height="55" rx="3"/>
+    <rect x="365" y="290" width="70" height="95" rx="4"/>
+  </g>
+  <!-- Balconies -->
+  <rect x="185" y="264" width="430" height="10" fill="#4a3423"/>
+  <!-- Pine Trees -->
+  <rect y="385" width="800" height="115" fill="#13262c"/>
+  <polygon points="45,460 88,280 130,460" fill="#0d1e22"/>
+  <polygon points="670,460 715,270 760,460" fill="#0d1e22"/>
+</svg>

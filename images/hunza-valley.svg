@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c3557"/>
+      <stop offset="70%" stop-color="#5d89b3"/>
+      <stop offset="100%" stop-color="#d8e6f3"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#hSky)"/>
+  <!-- Snow-Capped Karakoram Peaks -->
+  <polygon points="0,380 175,115 335,380" fill="#3a5169"/>
+  <polygon points="175,115 115,205 162,190 198,215 245,220" fill="#f7fbff"/>
+  <polygon points="235,380 435,85 630,380" fill="#2c4156"/>
+  <polygon points="435,85 365,190 412,175 450,205 510,198" fill="#ffffff"/>
+  <polygon points="480,380 675,135 800,340 800,380" fill="#354b62"/>
+  <polygon points="675,135 620,210 668,195 702,218 730,205" fill="#f2f7fc"/>
+  <!-- Valley & Autumn Foliage -->
+  <rect y="365" width="800" height="135" fill="#2c3d2d"/>
+  <path d="M290 365 Q410 420 510 500 L370 500 Q340 425 250 365 Z" fill="#4f85a6"/>
+  <circle cx="120" cy="395" r="34" fill="#d9822b"/>
+  <circle cx="165" cy="408" r="28" fill="#e5a93b"/>
+  <circle cx="210" cy="390" r="32" fill="#c86428"/>
+  <circle cx="620" cy="398" r="36" fill="#d9822b"/>
+  <circle cx="675" cy="412" r="30" fill="#e5a93b"/>
+  <circle cx="725" cy="392" r="28" fill="#c86428"/>
+</svg>

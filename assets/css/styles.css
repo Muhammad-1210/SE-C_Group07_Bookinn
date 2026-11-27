@@ -1,0 +1,774 @@
+/* ==========================================================================
+   BookInn — Blue & White Luxury Hospitality Design System
+   Matches the BookInn wireframe prototype with a royal blue & crisp white theme.
+   ========================================================================== */
+
+:root {
+  /* Blue & White Palette */
+  --bg-white: #ffffff;
+  --bg-ice: #f4f8fd;
+  --bg-sky-soft: #eaf1fa;
+  --bg-navy: #0f2c59;
+  --bg-navy-deep: #091d3d;
+
+  --blue-primary: #144272;
+  --blue-accent: #1d5bb8;
+  --blue-accent-hover: #154794;
+  --blue-border: #c9daec;
+  --blue-border-strong: #0f2c59;
+
+  --text-primary: #0f2c59;
+  --text-body: #2e435c;
+  --text-muted: #5f748e;
+  --text-on-dark: #ffffff;
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Layout */
+  --container-max: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 12px 32px -12px rgba(15, 44, 89, 0.12);
+  --shadow-card: 0 20px 44px -16px rgba(15, 44, 89, 0.16);
+  --transition: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-white);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue-accent);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: background-color var(--transition), color var(--transition),
+    border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background-color: var(--bg-navy);
+  color: var(--text-on-dark);
+}
+
+.btn--primary:hover {
+  background-color: var(--blue-accent);
+  box-shadow: 0 10px 22px -10px rgba(29, 91, 184, 0.55);
+}
+
+.btn--outline {
+  border: 1.5px solid var(--bg-navy);
+  color: var(--bg-navy);
+  background-color: var(--bg-white);
+}
+
+.btn--outline:hover {
+  background-color: var(--bg-navy);
+  color: var(--text-on-dark);
+}
+
+/* ==========================================================================
+   Header Navigation (Matches Prototype: "Book Inn" | "Home  Offers  Contact")
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1.5px solid var(--blue-border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  gap: 1.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--bg-navy);
+  line-height: 1;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.nav-link {
+  position: relative;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-body);
+  padding-block: 0.35rem;
+  transition: color var(--transition);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--blue-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--bg-navy);
+  font-weight: 600;
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.mobile-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--blue-border);
+  color: var(--bg-navy);
+}
+
+.mobile-drawer {
+  display: none;
+  border-top: 1px solid var(--blue-border);
+  background-color: var(--bg-white);
+  padding: 1rem var(--gutter) 1.5rem;
+}
+
+.mobile-drawer.is-open {
+  display: block;
+}
+
+.mobile-drawer .nav-links {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+/* ==========================================================================
+   Home Hero Section (Matches Split Hero + Arched Mountain Hotel Frame)
+   ========================================================================== */
+.home-hero {
+  background: linear-gradient(180deg, var(--bg-white) 0%, var(--bg-ice) 100%);
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  overflow: hidden;
+  border-bottom: 1.5px solid var(--blue-border);
+}
+
+.home-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.home-hero-copy {
+  padding-bottom: clamp(1.5rem, 3vw, 3rem);
+}
+
+.hero-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  color: var(--bg-navy);
+}
+
+.hero-subline {
+  margin-top: 1rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.28rem);
+  font-weight: 400;
+  color: var(--text-body);
+}
+
+/* Curved sweeping arch on top-left matching the sketch */
+.hero-arch-frame {
+  position: relative;
+  height: clamp(320px, 42vw, 440px);
+  border-top-left-radius: 360px 320px;
+  border-top-right-radius: 16px;
+  overflow: hidden;
+  border: 2px solid var(--blue-border-strong);
+  border-bottom: none;
+  background-color: var(--bg-sky-soft);
+  box-shadow: var(--shadow-card);
+  align-self: end;
+}
+
+.hero-arch-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-arch-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 44, 89, 0.04) 0%,
+    rgba(15, 44, 89, 0.16) 100%
+  );
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Segmented Booking Search Bar (Directly Under Hero)
+   ========================================================================== */
+.search-strip {
+  background-color: var(--bg-white);
+  padding-block: 1.5rem;
+  border-bottom: 1.5px solid var(--blue-border);
+}
+
+.search-bar {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr 0.95fr auto;
+  align-items: stretch;
+  background-color: var(--bg-white);
+  border: 1.5px solid var(--blue-border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.search-segment {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.15rem;
+  border-right: 1px solid var(--blue-border);
+  min-width: 0;
+}
+
+.search-segment:last-of-type {
+  border-right: none;
+}
+
+.search-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--blue-accent);
+  flex-shrink: 0;
+}
+
+.search-field-wrap {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.search-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.search-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--bg-navy);
+  padding-top: 0.15rem;
+}
+
+.search-input:focus {
+  outline: none;
+}
+
+.search-guests-control {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-top: 0.15rem;
+}
+
+.guest-step-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--blue-border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--bg-navy);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.guest-step-btn:hover {
+  background-color: var(--bg-navy);
+  color: var(--text-on-dark);
+}
+
+.guest-count-val {
+  min-width: 1.4ch;
+  text-align: center;
+  font-weight: 700;
+  color: var(--bg-navy);
+}
+
+.search-submit-cell {
+  display: flex;
+  align-items: center;
+  padding: 0.65rem 0.9rem;
+  background-color: var(--bg-ice);
+  border-left: 1px solid var(--blue-border);
+}
+
+/* ==========================================================================
+   Luxury / Offers Callout Strip ("A little more luxury / A little less cost")
+   ========================================================================== */
+.callout-strip {
+  background-color: var(--bg-white);
+  padding-block: clamp(2.5rem, 5vw, 3.75rem);
+  border-bottom: 1.5px solid var(--blue-border);
+}
+
+.callout-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.callout-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--bg-navy);
+}
+
+.callout-underline {
+  position: relative;
+  display: inline-block;
+  color: var(--blue-accent);
+  font-style: italic;
+}
+
+.callout-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 2.5px;
+  background-color: var(--blue-accent);
+  border-radius: 2px;
+}
+
+.offers-cta-box {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2.25rem;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--bg-navy);
+  background-color: var(--bg-ice);
+  color: var(--bg-navy);
+  text-align: center;
+  transition: background-color var(--transition), color var(--transition), transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.offers-cta-box:hover {
+  background-color: var(--bg-navy);
+  color: var(--text-on-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+.offers-cta-top {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.offers-cta-bottom {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-top: 0.1rem;
+}
+
+/* ==========================================================================
+   Footer (Matches Prototype: "Book Inn" | "About us | Contact | FAQs")
+   ========================================================================== */
+.site-footer {
+  background-color: var(--bg-navy);
+  color: var(--text-on-dark);
+  padding-block: 2.25rem;
+}
+
+.footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.footer-brand {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--text-on-dark);
+  letter-spacing: 0.02em;
+}
+
+.footer-links-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.footer-links-inline a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-sep {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ==========================================================================
+   Search Results / Reservation Modal & Toast
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(9, 29, 61, 0.58);
+  backdrop-filter: blur(5px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.modal-backdrop.is-open {
+  display: flex;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--bg-white);
+  border: 1.5px solid var(--blue-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--blue-border);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  color: var(--bg-navy);
+}
+
+.modal-close:hover {
+  background-color: var(--bg-ice);
+}
+
+.modal-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blue-accent);
+}
+
+.modal-title {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--bg-navy);
+  margin-top: 0.3rem;
+}
+
+.modal-meta {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.results-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.result-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--blue-border);
+  background-color: var(--bg-ice);
+}
+
+.result-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--bg-navy);
+}
+
+.result-card p {
+  font-size: 0.86rem;
+  color: var(--text-body);
+}
+
+.result-price {
+  text-align: right;
+}
+
+.result-price strong {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--bg-navy);
+}
+
+.result-price span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.form-feedback {
+  margin-top: 1rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  display: none;
+}
+
+.form-feedback.is-visible {
+  display: block;
+}
+
+.form-feedback.is-success {
+  background-color: #eaf4ff;
+  border: 1px solid #9dc2eb;
+  color: var(--bg-navy);
+}
+
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 250;
+  background-color: var(--bg-navy);
+  color: var(--text-on-dark);
+  padding: 0.8rem 1.3rem;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card);
+  font-size: 0.88rem;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 960px) {
+  .home-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-arch-frame {
+    height: 320px;
+    border-top-left-radius: 220px 190px;
+  }
+
+  .search-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .search-segment {
+    border-bottom: 1px solid var(--blue-border);
+  }
+
+  .search-submit-cell {
+    grid-column: 1 / -1;
+    border-left: none;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 680px) {
+  .header-inner .nav-links {
+    display: none;
+  }
+
+  .mobile-toggle {
+    display: inline-flex;
+  }
+
+  .search-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .search-segment {
+    border-right: none;
+  }
+
+  .search-submit-cell .btn {
+    width: 100%;
+  }
+
+  .callout-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

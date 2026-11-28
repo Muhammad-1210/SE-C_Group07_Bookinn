@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact & FAQs — Book Inn</title>
+    <meta name="description" content="Get in touch with Book Inn — phone, email, or message. Find answers to our most common questions." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <style>
+      /* ── Contact page extras ───────────────────────────── */
+
+      /* Hero banner */
+      .contact-banner {
+        position: relative;
+        background: var(--bg-navy);
+        color: #fff;
+        padding-block: clamp(2.5rem, 6vw, 4.5rem);
+        overflow: hidden;
+      }
+      .contact-banner::before {
+        content: '';
+        position: absolute; inset: 0;
+        background: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1400&q=55&fit=crop') center/cover no-repeat;
+        opacity: 0.2;
+      }
+      .contact-banner-inner { position: relative; }
+      .contact-banner h1 {
+        font-family: var(--font-serif);
+        font-size: clamp(2.4rem, 5vw, 3.8rem);
+        font-weight: 700; line-height: 1.1;
+      }
+      .contact-banner p {
+        margin-top: 0.75rem; font-size: 1.05rem; opacity: 0.9; max-width: 52ch;
+      }
+
+      /* ── Layout ──────────────────────────────────────── */
+      .contact-layout {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 2.5rem;
+        align-items: start;
+        padding-block: clamp(2.5rem, 5vw, 4rem);
+      }
+
+      /* ── Info panel ──────────────────────────────────── */
+      .contact-info-panel {
+        background: var(--bg-navy);
+        color: #fff;
+        border-radius: 16px;
+        padding: clamp(1.75rem, 3vw, 2.5rem);
+        box-shadow: 0 20px 44px -16px rgba(15,44,89,0.25);
+        position: sticky;
+        top: 96px;
+      }
+      .contact-info-panel h2 {
+        font-family: var(--font-serif);
+        font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem;
+      }
+      .contact-info-img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 1.5rem;
+        opacity: 0.88;
+      }
+      .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.9rem;
+        padding-block: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.12);
+      }
+      .info-item:last-of-type { border-bottom: none; }
+      .info-icon {
+        width: 38px; height: 38px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 8px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.1rem; flex-shrink: 0;
+      }
+      .info-label {
+        font-size: 0.72rem; font-weight: 700;
+        letter-spacing: 0.12em; text-transform: uppercase;
+        color: #93C5FD; margin-bottom: 0.2rem;
+      }
+      .info-value { font-size: 0.97rem; color: rgba(255,255,255,0.92); }
+
+      /* ── Message form ─────────────────────────────────── */
+      .message-form-card {
+        background: #fff;
+        border: 1.5px solid var(--blue-border);
+        border-radius: 16px;
+        padding: clamp(1.75rem, 3vw, 2.5rem);
+        box-shadow: 0 12px 32px -12px rgba(15,44,89,0.1);
+      }
+      .message-form-card h2 {
+        font-family: var(--font-serif);
+        font-size: 2rem; font-weight: 700;
+        color: var(--bg-navy); margin-bottom: 0.4rem;
+      }
+      .message-form-card > p {
+        font-size: 0.92rem; color: var(--text-muted);
+        margin-bottom: 1.5rem;
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .form-group {
+        display: flex; flex-direction: column; gap: 0.35rem;
+        margin-bottom: 1rem;
+      }
+      .form-group.full { grid-column: 1 / -1; }
+      .form-label {
+        font-size: 0.75rem; font-weight: 700;
+        letter-spacing: 0.1em; text-transform: uppercase;
+        color: var(--text-muted);
+      }
+      .form-input {
+        padding: 0.75rem 0.95rem;
+        border: 1.5px solid var(--blue-border);
+        border-radius: 8px;
+        background: var(--bg-ice);
+        font-size: 0.95rem;
+        color: var(--bg-navy);
+        transition: border-color 180ms ease, background 180ms ease;
+      }
+      .form-input:focus { outline: none; border-color: var(--blue-accent); background: #fff; }
+      textarea.form-input { min-height: 130px; resize: vertical; }
+      .form-submit {
+        width: 100%;
+        padding: 0.9rem;
+        border-radius: 999px;
+        background: var(--bg-navy);
+        color: #fff;
+        font-size: 1rem; font-weight: 700;
+        border: none; cursor: pointer;
+        transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+      }
+      .form-submit:hover {
+        background: var(--blue-accent);
+        transform: translateY(-1px);
+        box-shadow: 0 10px 22px -10px rgba(29,91,184,0.5);
+      }
+      .form-success {
+        display: none;
+        margin-top: 1rem;
+        padding: 0.9rem 1.1rem;
+        border-radius: 8px;
+        background: #EAF4FF;
+        border: 1px solid #9DC2EB;
+        color: var(--bg-navy);
+        font-size: 0.92rem;
+      }
+      .form-success.visible { display: block; }
+
+      /* ── FAQ section ──────────────────────────────────── */
+      .faq-section {
+        background: var(--bg-ice);
+        padding-block: clamp(2.5rem, 5vw, 4rem);
+        border-top: 1.5px solid var(--blue-border);
+      }
+      .faq-section-header { text-align: center; margin-bottom: 2.25rem; }
+      .faq-list { max-width: 760px; margin-inline: auto; display: grid; gap: 0.85rem; }
+      .faq-item {
+        background: #fff;
+        border: 1.5px solid var(--blue-border);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .faq-trigger {
+        width: 100%;
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 1rem;
+        padding: 1.15rem 1.4rem;
+        font-family: var(--font-serif);
+        font-size: 1.25rem;
+        font-weight: 500;
+        color: var(--bg-navy);
+        text-align: left;
+        cursor: pointer;
+        background: none; border: none;
+        transition: background 180ms ease;
+      }
+      .faq-trigger:hover { background: var(--bg-ice); }
+      .faq-icon {
+        font-size: 1.3rem; font-weight: 700;
+        color: var(--blue-accent); flex-shrink: 0;
+        transition: transform 220ms ease;
+      }
+      .faq-item.open .faq-icon { transform: rotate(45deg); }
+      .faq-answer {
+        display: none;
+        padding: 0 1.4rem 1.25rem;
+        font-size: 0.95rem;
+        color: var(--text-body);
+        line-height: 1.65;
+      }
+      .faq-item.open .faq-answer { display: block; }
+
+      .section-eyebrow {
+        font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em;
+        text-transform: uppercase; color: var(--blue-accent);
+      }
+      .section-heading {
+        font-family: var(--font-serif);
+        font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+        font-weight: 600; color: var(--bg-navy);
+        margin-top: 0.4rem; line-height: 1.15;
+      }
+
+      @media (max-width: 860px) {
+        .contact-layout { grid-template-columns: 1fr; }
+        .contact-info-panel { position: static; }
+        .form-row { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="Book Inn Home">
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="33" height="33" rx="8" stroke="#0F2C59" stroke-width="1.8"/>
+            <path d="M10 26V14C10 9.58 13.58 6 18 6C22.42 6 26 9.58 26 14V26" stroke="#1D5BB8" stroke-width="1.8"/>
+            <line x1="8" y1="26" x2="28" y2="26" stroke="#0F2C59" stroke-width="1.8"/>
+          </svg>
+          <span class="brand-name">Book Inn</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="offers.html" class="nav-link">Offers</a>
+          <a href="contact.html" class="nav-link is-active">Contact</a>
+        </nav>
+        <button type="button" id="mobile-menu-toggle" class="mobile-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+      <div id="mobile-drawer" class="mobile-drawer">
+        <nav class="nav-links" aria-label="Mobile">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="offers.html" class="nav-link">Offers</a>
+          <a href="contact.html" class="nav-link is-active">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Banner -->
+      <section class="contact-banner">
+        <div class="container contact-banner-inner">
+          <h1>Get in Touch</h1>
+          <p>Our concierge team is here around the clock — reach us by phone, email, or drop us a message below.</p>
+        </div>
+      </section>
+
+      <!-- Contact Us + Form -->
+      <section id="contact-section">
+        <div class="container contact-layout">
+
+          <!-- Left: Contact Details -->
+          <aside class="contact-info-panel">
+            <h2>Contact Us</h2>
+
+            <img
+              src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&q=75&fit=crop"
+              alt="Book Inn concierge desk"
+              class="contact-info-img"
+            />
+
+            <div class="info-item">
+              <div class="info-icon">📞</div>
+              <div>
+                <div class="info-label">Phone</div>
+                <div class="info-value">+92 300 1234513</div>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">✉️</div>
+              <div>
+                <div class="info-label">Email</div>
+                <div class="info-value">support@bookinn.com</div>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">📍</div>
+              <div>
+                <div class="info-label">Address</div>
+                <div class="info-value">123 Travel Street, F-7, Islamabad, Pakistan</div>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">🕐</div>
+              <div>
+                <div class="info-label">Hours</div>
+                <div class="info-value">24 / 7 — We're always here for you</div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right: Message Form -->
+          <div class="message-form-card">
+            <h2>Send us a Message</h2>
+            <p>Fill in the form and we'll get back to you within 2 hours.</p>
+
+            <form id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-name" class="form-label">Name</label>
+                  <input type="text" id="contact-name" class="form-input" placeholder="Your full name" required />
+                </div>
+                <div class="form-group">
+                  <label for="contact-email" class="form-label">Email Address</label>
+                  <input type="email" id="contact-email" class="form-input" placeholder="you@example.com" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-phone" class="form-label">Phone (optional)</label>
+                <input type="tel" id="contact-phone" class="form-input" placeholder="+92 300 0000000" />
+              </div>
+
+              <div class="form-group">
+                <label for="contact-subject" class="form-label">Subject</label>
+                <select id="contact-subject" class="form-input">
+                  <option value="Booking Inquiry">Booking Inquiry</option>
+                  <option value="Cancellation / Refund">Cancellation / Refund</option>
+                  <option value="Group Booking">Group Booking</option>
+                  <option value="Feedback">Feedback</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label">Your Message</label>
+                <textarea id="contact-message" class="form-input" placeholder="Tell us how we can help you…" required></textarea>
+              </div>
+
+              <button type="submit" class="form-submit">Send Message →</button>
+              <div id="form-success" class="form-success" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" id="faqs">
+        <div class="container">
+          <div class="faq-section-header">
+            <p class="section-eyebrow">❓ FAQ</p>
+            <h2 class="section-heading">Frequently Asked Questions</h2>
+          </div>
+
+          <div class="faq-list">
+
+            <div class="faq-item open">
+              <button class="faq-trigger" aria-expanded="true">
+                <span>How can I book a hotel?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                Simply go to our Home page, enter your destination, check-in/check-out dates and number of guests, then hit <strong>Search</strong>. Select your preferred property and confirm — it takes under 2 minutes!
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                <span>Can I cancel my reservation?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                Yes. Most Book Inn hotels offer free cancellation up to 24 hours before your check-in date. You can cancel directly from your booking confirmation email or by contacting our support team.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                <span>How can I receive my booking confirmation?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                Your booking confirmation is sent instantly to the email address you provide during checkout. If you don't see it within 5 minutes, please check your spam folder or contact us at support@bookinn.com.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                <span>Do you offer group bookings?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                Absolutely! For groups of 10 or more we offer special negotiated rates, dedicated account managers and flexible payment terms. Contact us at <strong>+92 300 1234513</strong> or fill in the form above and select <em>Group Booking</em> as your subject.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                <span>Are the prices on Book Inn the best available?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                We guarantee the best prices on our platform. If you find the same room cheaper elsewhere within 24 hours of booking, we'll match it and offer an additional 5% discount.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                <span>What payment methods do you accept?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                We accept all major credit/debit cards (Visa, Mastercard), JazzCash, Easypaisa, and bank transfers for corporate accounts.
+              </div>
+            </div>
+
+          </div><!-- /faq-list -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-bar">
+        <a href="index.html" class="footer-brand">Book Inn</a>
+        <nav class="footer-links-inline" aria-label="Footer">
+          <a href="about.html">About us</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="contact.html">Contact</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="contact.html#faqs">FAQs</a>
+        </nav>
+      </div>
+    </footer>
+
+    <div id="app-toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      // Mobile nav
+      const toggle = document.getElementById('mobile-menu-toggle');
+      const drawer = document.getElementById('mobile-drawer');
+      toggle.addEventListener('click', () => {
+        const open = drawer.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+
+      // Contact form
+      document.getElementById('contact-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const msg = document.getElementById('contact-message').value.trim();
+        const fb = document.getElementById('form-success');
+        if (!name || !email || !msg) {
+          fb.className = 'form-success visible';
+          fb.style.background = '#FEF2F2';
+          fb.style.borderColor = '#FCA5A5';
+          fb.style.color = '#7F1D1D';
+          fb.textContent = 'Please fill in your name, email and message.';
+          return;
+        }
+        fb.style.cssText = '';
+        fb.className = 'form-success visible';
+        fb.textContent = `Thank you, ${name}! We've received your message and will reply to ${email} within 2 hours.`;
+        this.reset();
+      });
+
+      // FAQ accordion
+      document.querySelectorAll('.faq-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const isOpen = item.classList.toggle('open');
+          btn.setAttribute('aria-expanded', String(isOpen));
+        });
+      });
+    </script>
+  </body>
+</html>

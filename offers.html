@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offers — Book Inn</title>
+    <meta name="description" content="Exclusive Book Inn hotel deals. Up to 40% off — Staymore, Pay less." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <style>
+      /* ── Offers-page extras ───────────────────────────────── */
+      .offers-banner {
+        background: linear-gradient(135deg, var(--bg-navy) 0%, var(--blue-accent) 100%);
+        color: #fff;
+        padding-block: clamp(2.5rem, 6vw, 4.5rem);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .offers-banner::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1400&q=60&fit=crop') center/cover no-repeat;
+        opacity: 0.18;
+      }
+      .offers-banner-inner { position: relative; }
+      .lto-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        background: rgba(255,255,255,0.18);
+        border: 1.5px solid rgba(255,255,255,0.45);
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        padding: 0.42rem 1.1rem;
+        border-radius: 999px;
+        margin-bottom: 1rem;
+      }
+      .offers-banner h1 {
+        font-family: var(--font-serif);
+        font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+      }
+      .offers-banner h1 span {
+        font-style: italic;
+        color: #93C5FD;
+      }
+      .offers-banner p {
+        margin-top: 0.8rem;
+        font-size: 1.08rem;
+        opacity: 0.9;
+      }
+
+      /* ── Filter bar ──────────────────────────────────────── */
+      .filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        justify-content: center;
+        padding-block: 2rem;
+        border-bottom: 1.5px solid var(--blue-border);
+        background: var(--bg-ice);
+      }
+      .filter-btn {
+        padding: 0.52rem 1.25rem;
+        border-radius: 999px;
+        border: 1.5px solid var(--blue-border);
+        background: #fff;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-body);
+        transition: all 180ms ease;
+        cursor: pointer;
+      }
+      .filter-btn:hover, .filter-btn.active {
+        background: var(--bg-navy);
+        border-color: var(--bg-navy);
+        color: #fff;
+      }
+
+      /* ── Offer cards grid ────────────────────────────────── */
+      .offers-section {
+        padding-block: clamp(2.5rem, 5vw, 4rem);
+        background: #fff;
+      }
+      .offers-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+        gap: 1.75rem;
+      }
+      .offer-card {
+        border-radius: 14px;
+        border: 1.5px solid var(--blue-border);
+        background: #fff;
+        overflow: hidden;
+        transition: transform 220ms ease, box-shadow 220ms ease;
+      }
+      .offer-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 44px -16px rgba(15,44,89,0.18);
+      }
+      .offer-card-img {
+        position: relative;
+        height: 200px;
+        overflow: hidden;
+        background: var(--bg-sky-soft);
+      }
+      .offer-card-img img {
+        width: 100%; height: 100%; object-fit: cover;
+        transition: transform 500ms ease;
+      }
+      .offer-card:hover .offer-card-img img { transform: scale(1.05); }
+      .discount-badge {
+        position: absolute;
+        top: 0.85rem; right: 0.85rem;
+        background: var(--bg-navy);
+        color: #fff;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 0.3rem 0.75rem;
+        border-radius: 999px;
+      }
+      .offer-card-body { padding: 1.35rem 1.4rem 1.5rem; }
+      .offer-card-location {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--blue-accent);
+        margin-bottom: 0.3rem;
+      }
+      .offer-card-title {
+        font-family: var(--font-serif);
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--bg-navy);
+        line-height: 1.2;
+      }
+      .offer-card-desc {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        margin-top: 0.45rem;
+        line-height: 1.55;
+      }
+      .offer-card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 1.1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--blue-border);
+        gap: 0.75rem;
+      }
+      .offer-price { line-height: 1.1; }
+      .offer-price-orig {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        text-decoration: line-through;
+      }
+      .offer-price-current {
+        font-family: var(--font-serif);
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--bg-navy);
+      }
+      .offer-price-current sub {
+        font-family: var(--font-sans);
+        font-size: 0.8rem;
+        font-weight: 500;
+        vertical-align: baseline;
+        color: var(--text-muted);
+      }
+
+      /* ── Why Book section ────────────────────────────────── */
+      .why-section {
+        background: var(--bg-ice);
+        padding-block: clamp(2.5rem, 5vw, 4rem);
+        border-top: 1.5px solid var(--blue-border);
+      }
+      .why-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+      .why-card {
+        background: #fff;
+        border: 1.5px solid var(--blue-border);
+        border-radius: 12px;
+        padding: 1.5rem 1.35rem;
+        text-align: center;
+      }
+      .why-icon {
+        font-size: 2rem;
+        margin-bottom: 0.65rem;
+      }
+      .why-card h3 {
+        font-family: var(--font-serif);
+        font-size: 1.25rem;
+        color: var(--bg-navy);
+        margin-bottom: 0.4rem;
+      }
+      .why-card p { font-size: 0.88rem; color: var(--text-muted); }
+
+      .section-eyebrow {
+        font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em;
+        text-transform: uppercase; color: var(--blue-accent);
+      }
+      .section-heading {
+        font-family: var(--font-serif);
+        font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+        font-weight: 600; color: var(--bg-navy);
+        margin-top: 0.4rem; line-height: 1.15;
+      }
+
+      .hidden { display: none !important; }
+
+      @media (max-width: 600px) {
+        .offers-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="Book Inn Home">
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="33" height="33" rx="8" stroke="#0F2C59" stroke-width="1.8"/>
+            <path d="M10 26V14C10 9.58 13.58 6 18 6C22.42 6 26 9.58 26 14V26" stroke="#1D5BB8" stroke-width="1.8"/>
+            <line x1="8" y1="26" x2="28" y2="26" stroke="#0F2C59" stroke-width="1.8"/>
+          </svg>
+          <span class="brand-name">Book Inn</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="offers.html" class="nav-link is-active">Offers</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+        <button type="button" id="mobile-menu-toggle" class="mobile-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+      <div id="mobile-drawer" class="mobile-drawer">
+        <nav class="nav-links" aria-label="Mobile">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="offers.html" class="nav-link is-active">Offers</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Banner -->
+      <section class="offers-banner">
+        <div class="container offers-banner-inner">
+          <div class="lto-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Limited Time Offer
+          </div>
+          <h1>Upto <span>40% OFF</span><br/>Staymore — Pay Less</h1>
+          <p>Book now and save big on our hand-picked hotels across Pakistan</p>
+        </div>
+      </section>
+
+      <!-- Filter Bar -->
+      <div class="filter-row" role="group" aria-label="Filter offers">
+        <button class="filter-btn active" data-filter="all">All Deals</button>
+        <button class="filter-btn" data-filter="city">City Hotels</button>
+        <button class="filter-btn" data-filter="mountain">Mountain Escapes</button>
+        <button class="filter-btn" data-filter="beach">Coastal Stays</button>
+      </div>
+
+      <!-- Offer Cards -->
+      <section class="offers-section">
+        <div class="container">
+          <div class="offers-grid" id="offers-grid">
+
+            <!-- City Comfort -->
+            <article class="offer-card" data-category="city">
+              <div class="offer-card-img">
+                <img src="https://images.unsplash.com/photo-1455587734955-081b22074882?w=700&q=80&fit=crop" alt="City Comfort hotel lobby Islamabad" loading="lazy" />
+                <span class="discount-badge">15% OFF</span>
+              </div>
+              <div class="offer-card-body">
+                <div class="offer-card-location">📍 Islamabad</div>
+                <h2 class="offer-card-title">City Comfort</h2>
+                <p class="offer-card-desc">Modern city-centre hotel with rooftop dining, high-speed Wi-Fi and 24/7 concierge — perfect for business and leisure.</p>
+                <div class="offer-card-footer">
+                  <div class="offer-price">
+                    <div class="offer-price-orig">Rs 10,000 / night</div>
+                    <div class="offer-price-current">Rs 8,500 <sub>/ night</sub></div>
+                  </div>
+                  <a href="contact.html" class="btn btn--primary btn--sm">Book Now</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Mountain Escape -->
+            <article class="offer-card" data-category="mountain">
+              <div class="offer-card-img">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80&fit=crop" alt="Mountain Escape resort Hunza Valley" loading="lazy" />
+                <span class="discount-badge">25% OFF</span>
+              </div>
+              <div class="offer-card-body">
+                <div class="offer-card-location">📍 Hunza Valley</div>
+                <h2 class="offer-card-title">Mountain Escape</h2>
+                <p class="offer-card-desc">Breathtaking valley views, cosy wooden cabins and guided trekking experiences with Karakoram peaks as your backdrop.</p>
+                <div class="offer-card-footer">
+                  <div class="offer-price">
+                    <div class="offer-price-orig">Rs 16,000 / night</div>
+                    <div class="offer-price-current">Rs 12,000 <sub>/ night</sub></div>
+                  </div>
+                  <a href="contact.html" class="btn btn--primary btn--sm">Book Now</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Murree Retreat -->
+            <article class="offer-card" data-category="mountain">
+              <div class="offer-card-img">
+                <img src="https://images.unsplash.com/photo-1517840901100-8179e982acb7?w=700&q=80&fit=crop" alt="Murree Retreat hotel in pine hills" loading="lazy" />
+                <span class="discount-badge">20% OFF</span>
+              </div>
+              <div class="offer-card-body">
+                <div class="offer-card-location">📍 Murree</div>
+                <h2 class="offer-card-title">Pine Hills Retreat</h2>
+                <p class="offer-card-desc">Nestled among century-old pine forests — wake up to misty mornings, fireplace evenings and panoramic Kashmir views.</p>
+                <div class="offer-card-footer">
+                  <div class="offer-price">
+                    <div class="offer-price-orig">Rs 11,250 / night</div>
+                    <div class="offer-price-current">Rs 9,000 <sub>/ night</sub></div>
+                  </div>
+                  <a href="contact.html" class="btn btn--primary btn--sm">Book Now</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Lahore Heritage -->
+            <article class="offer-card" data-category="city">
+              <div class="offer-card-img">
+                <img src="https://images.unsplash.com/photo-1562790351-d273a961e0e9?w=700&q=80&fit=crop" alt="Lahore Heritage hotel elegant lobby" loading="lazy" />
+                <span class="discount-badge">40% OFF</span>
+              </div>
+              <div class="offer-card-body">
+                <div class="offer-card-location">📍 Lahore</div>
+                <h2 class="offer-card-title">Lahore Heritage</h2>
+                <p class="offer-card-desc">A grand Mughal-inspired hotel steps from the Badshahi Mosque — poolside dining and heritage walking tours included.</p>
+                <div class="offer-card-footer">
+                  <div class="offer-price">
+                    <div class="offer-price-orig">Rs 15,000 / night</div>
+                    <div class="offer-price-current">Rs 9,000 <sub>/ night</sub></div>
+                  </div>
+                  <a href="contact.html" class="btn btn--primary btn--sm">Book Now</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Coastal Pearl -->
+            <article class="offer-card" data-category="beach">
+              <div class="offer-card-img">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700&q=80&fit=crop" alt="Coastal Pearl beach resort Karachi" loading="lazy" />
+                <span class="discount-badge">30% OFF</span>
+              </div>
+              <div class="offer-card-body">
+                <div class="offer-card-location">📍 Karachi</div>
+                <h2 class="offer-card-title">Coastal Pearl</h2>
+                <p class="offer-card-desc">Oceanfront rooms with private beach access, sundeck infinity pool and spectacular Arabian Sea sunsets.</p>
+                <div class="offer-card-footer">
+                  <div class="offer-price">
+                    <div class="offer-price-orig">Rs 18,500 / night</div>
+                    <div class="offer-price-current">Rs 12,950 <sub>/ night</sub></div>
+                  </div>
+                  <a href="contact.html" class="btn btn--primary btn--sm">Book Now</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Skardu Summit -->
+            <article class="offer-card" data-category="mountain">
+              <div class="offer-card-img">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&q=80&fit=crop" alt="Skardu Summit lodge with K2 view" loading="lazy" />
+                <span class="discount-badge">35% OFF</span>
+              </div>
+              <div class="offer-card-body">
+                <div class="offer-card-location">📍 Skardu</div>
+                <h2 class="offer-card-title">Skardu Summit Lodge</h2>
+                <p class="offer-card-desc">The closest luxury base camp to K2 — glacier expeditions, stargazing decks and local Balti cuisine curated nightly.</p>
+                <div class="offer-card-footer">
+                  <div class="offer-price">
+                    <div class="offer-price-orig">Rs 20,000 / night</div>
+                    <div class="offer-price-current">Rs 13,000 <sub>/ night</sub></div>
+                  </div>
+                  <a href="contact.html" class="btn btn--primary btn--sm">Book Now</a>
+                </div>
+              </div>
+            </article>
+
+          </div><!-- /offers-grid -->
+        </div>
+      </section>
+
+      <!-- Why Book with Us -->
+      <section class="why-section">
+        <div class="container">
+          <p class="section-eyebrow">Why Book With Us</p>
+          <h2 class="section-heading">The Book Inn Promise</h2>
+          <div class="why-grid">
+            <div class="why-card">
+              <div class="why-icon">🏷️</div>
+              <h3>Best Price</h3>
+              <p>We guarantee the lowest rate — or we'll match and beat any competitor's offer.</p>
+            </div>
+            <div class="why-card">
+              <div class="why-icon">🔄</div>
+              <h3>Free Cancellation</h3>
+              <p>Plans change. Cancel up to 24 hours before arrival at zero cost on most hotels.</p>
+            </div>
+            <div class="why-card">
+              <div class="why-icon">🛎️</div>
+              <h3>24/7 Support</h3>
+              <p>Our concierge team is always on standby — by phone, email or live chat.</p>
+            </div>
+            <div class="why-card">
+              <div class="why-icon">✅</div>
+              <h3>Verified Hotels</h3>
+              <p>Every property is personally inspected and rated by our travel experts.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-bar">
+        <a href="index.html" class="footer-brand">Book Inn</a>
+        <nav class="footer-links-inline" aria-label="Footer">
+          <a href="about.html">About us</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="contact.html">Contact</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="contact.html#faqs">FAQs</a>
+        </nav>
+      </div>
+    </footer>
+
+    <div id="app-toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      // Mobile nav
+      const toggle = document.getElementById('mobile-menu-toggle');
+      const drawer = document.getElementById('mobile-drawer');
+      toggle.addEventListener('click', () => {
+        const open = drawer.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+
+      // Filter
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.dataset.filter;
+          document.querySelectorAll('.offer-card').forEach(card => {
+            card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter);
+          });
+        });
+      });
+
+      // Toast
+      function showToast(msg) {
+        const t = document.getElementById('app-toast');
+        t.textContent = msg; t.classList.add('is-visible');
+        setTimeout(() => t.classList.remove('is-visible'), 2600);
+      }
+    </script>
+  </body>
+</html>

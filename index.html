@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Inn — Your Next Escape Starts Here</title>
+    <meta
+      name="description"
+      content="Book Inn — Find beautiful places to stay. A little more luxury, a little less cost."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <!-- Top Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="Book Inn Home">
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="33" height="33" rx="8" stroke="#0F2C59" stroke-width="1.8" />
+            <path d="M10 26V14C10 9.58 13.58 6 18 6C22.42 6 26 9.58 26 14V26" stroke="#1D5BB8" stroke-width="1.8" />
+            <line x1="8" y1="26" x2="28" y2="26" stroke="#0F2C59" stroke-width="1.8" />
+          </svg>
+          <span class="brand-name">Book Inn</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html" class="nav-link is-active">Home</a>
+          <a href="offers.html" class="nav-link">Offers</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="mobile-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer">
+        <nav class="nav-links" aria-label="Mobile">
+          <a href="index.html" class="nav-link is-active">Home</a>
+          <a href="offers.html" class="nav-link">Offers</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Split Hero with Curved Mountain & Hotel Arch -->
+      <section class="home-hero">
+        <div class="container home-hero-grid">
+          <div class="home-hero-copy">
+            <h1 class="hero-headline">
+              Your Next Escape<br />
+              Starts Here
+            </h1>
+            <p class="hero-subline">Find beautiful places to stay</p>
+          </div>
+
+          <div class="hero-arch-frame">
+            <img
+              src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900&q=80&fit=crop"
+              alt="Luxury hotel resort with pool overlooking mountains and blue sky"
+            />
+            <div class="hero-arch-tint" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Segmented Search Bar -->
+      <section class="search-strip" aria-label="Search stays">
+        <div class="container">
+          <form id="home-search-form" class="search-bar">
+            <div class="search-segment">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M12 21s-7-5.686-7-11a7 7 0 1 1 14 0c0 5.314-7 11-7 11Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <div class="search-field-wrap">
+                <label for="search-destination" class="search-label">Destination</label>
+                <select id="search-destination" class="search-input">
+                  <option value="Islamabad">Islamabad</option>
+                  <option value="Murree Hills">Murree Hills</option>
+                  <option value="Hunza Valley">Hunza Valley</option>
+                  <option value="Skardu">Skardu</option>
+                  <option value="Lahore">Lahore</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="search-segment">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+                <line x1="8" y1="3" x2="8" y2="7" />
+                <line x1="16" y1="3" x2="16" y2="7" />
+              </svg>
+              <div class="search-field-wrap">
+                <label for="search-checkin" class="search-label">Check-in</label>
+                <input type="date" id="search-checkin" class="search-input" required />
+              </div>
+            </div>
+
+            <div class="search-segment">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+                <line x1="8" y1="3" x2="8" y2="7" />
+                <line x1="16" y1="3" x2="16" y2="7" />
+              </svg>
+              <div class="search-field-wrap">
+                <label for="search-checkout" class="search-label">Check-Out</label>
+                <input type="date" id="search-checkout" class="search-input" required />
+              </div>
+            </div>
+
+            <div class="search-segment">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M5 20a7 7 0 0 1 14 0" />
+              </svg>
+              <div class="search-field-wrap">
+                <span class="search-label">Guests</span>
+                <div class="search-guests-control">
+                  <button type="button" id="guest-minus" class="guest-step-btn" aria-label="Decrease guests">&minus;</button>
+                  <span id="guest-count" class="guest-count-val">2</span>
+                  <button type="button" id="guest-plus" class="guest-step-btn" aria-label="Increase guests">+</button>
+                  <input type="hidden" id="search-guests" value="2" />
+                </div>
+              </div>
+            </div>
+
+            <div class="search-submit-cell">
+              <button type="submit" class="btn btn--primary">Search</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Value Callout & Exclusive Offers Button -->
+      <section class="callout-strip">
+        <div class="container callout-inner">
+          <div class="callout-quote">
+            A little more <span class="callout-underline">luxury</span><br />
+            A little less cost
+          </div>
+
+          <a href="offers.html" class="offers-cta-box">
+            <span class="offers-cta-top">View Exclusive</span>
+            <span class="offers-cta-bottom">OFFERS</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-bar">
+        <a href="index.html" class="footer-brand">Book Inn</a>
+
+        <nav class="footer-links-inline" aria-label="Footer">
+          <a href="contact.html">About us</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="contact.html">Contact</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="contact.html#faqs">FAQs</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Availability Search Results Modal -->
+    <div id="search-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-dialog">
+        <button type="button" id="modal-close-btn" class="modal-close" aria-label="Close availability results">&times;</button>
+        <div class="modal-eyebrow">Available Stays</div>
+        <h2 id="modal-title" class="modal-title">Curated Book Inn Stays</h2>
+        <p id="search-summary" class="modal-meta"></p>
+
+        <div id="search-results" class="results-list"></div>
+        <div id="search-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div id="app-toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

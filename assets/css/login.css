@@ -1,0 +1,429 @@
+/* ==========================================================================
+   BookInn — Login & Create Account Page Styles
+   Built on top of assets/css/styles.css variables (Blue & White Theme)
+   ========================================================================== */
+
+/* Center the auth card nicely between header and footer */
+.auth-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, var(--bg-ice, #f4f8fd) 0%, var(--bg-white, #ffffff) 100%);
+  padding: 2.75rem 1.25rem;
+}
+
+.auth-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 470px;
+  background-color: var(--bg-white, #ffffff);
+  border: 1.5px solid var(--blue-border, #c9daec);
+  border-radius: var(--radius-lg, 18px);
+  box-shadow: var(--shadow-card, 0 20px 44px -16px rgba(15, 44, 89, 0.16));
+  overflow: hidden;
+}
+
+/* ---------- Tabs (Sign In / Create Account) ---------- */
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--bg-sky-soft, #eaf1fa);
+  border-bottom: 1.5px solid var(--blue-border, #c9daec);
+}
+
+.auth-tab {
+  padding: 1rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted, #5f748e);
+  background-color: transparent;
+  border-bottom: 3px solid transparent;
+  transition: color var(--transition, 200ms ease), background-color var(--transition, 200ms ease),
+    border-color var(--transition, 200ms ease);
+}
+
+.auth-tab:hover {
+  color: var(--text-primary, #0f2c59);
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+.auth-tab.is-active {
+  color: var(--text-primary, #0f2c59);
+  background-color: var(--bg-white, #ffffff);
+  border-bottom-color: var(--blue-accent, #1d5bb8);
+}
+
+.auth-tab:focus-visible {
+  outline: 2px solid var(--blue-accent, #1d5bb8);
+  outline-offset: -3px;
+}
+
+/* ---------- Panels & Headings ---------- */
+.auth-panel {
+  padding: 2rem 2rem 2.25rem;
+}
+
+.auth-panel[hidden] {
+  display: none;
+}
+
+.auth-panel-head {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.auth-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-primary, #0f2c59);
+  margin-bottom: 0.35rem;
+}
+
+.auth-subtitle {
+  font-size: 0.92rem;
+  color: var(--text-muted, #5f748e);
+}
+
+/* ---------- Form Fields & Validation ---------- */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.auth-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary, #0f2c59);
+}
+
+.auth-input {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  background-color: var(--bg-white, #ffffff);
+  border: 1.5px solid var(--blue-border, #c9daec);
+  border-radius: var(--radius-sm, 6px);
+  font-size: 0.95rem;
+  color: var(--text-primary, #0f2c59);
+  transition: border-color var(--transition, 200ms ease), box-shadow var(--transition, 200ms ease);
+}
+
+.auth-input::placeholder {
+  color: var(--text-muted, #5f748e);
+  opacity: 0.75;
+}
+
+.auth-input:focus {
+  outline: none;
+  border-color: var(--blue-accent, #1d5bb8);
+  box-shadow: 0 0 0 3px rgba(29, 91, 184, 0.16);
+}
+
+.auth-input:focus-visible {
+  outline: 2px solid var(--blue-accent, #1d5bb8);
+  outline-offset: 2px;
+}
+
+/* Red border state when validation or login fails */
+.auth-input.is-invalid {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.auth-input.is-invalid:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16);
+}
+
+/* Small red message under input */
+.field-error {
+  min-height: 1.05rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #dc2626;
+  line-height: 1.3;
+  display: none;
+}
+
+.field-error.is-visible {
+  display: block;
+}
+
+/* ---------- Password Show/Hide Wrapper ---------- */
+.password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-input--password {
+  padding-right: 4.5rem;
+}
+
+.toggle-password-btn {
+  position: absolute;
+  right: 0.6rem;
+  padding: 0.28rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--blue-accent, #1d5bb8);
+  background-color: var(--bg-sky-soft, #eaf1fa);
+  border-radius: var(--radius-sm, 6px);
+  transition: background-color var(--transition, 200ms ease), color var(--transition, 200ms ease);
+}
+
+.toggle-password-btn:hover {
+  background-color: var(--blue-border, #c9daec);
+  color: var(--text-primary, #0f2c59);
+}
+
+/* ---------- Password Strength Bar (Weak / Medium / Strong) ---------- */
+.strength-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: 0.2rem;
+}
+
+.strength-track {
+  width: 100%;
+  height: 6px;
+  background-color: var(--bg-sky-soft, #eaf1fa);
+  border-radius: var(--radius-pill, 999px);
+  overflow: hidden;
+}
+
+.strength-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill, 999px);
+  transition: width 220ms ease, background-color 220ms ease;
+}
+
+.strength-fill.is-weak {
+  width: 33%;
+  background-color: #dc2626;
+}
+
+.strength-fill.is-medium {
+  width: 66%;
+  background-color: #d97706;
+}
+
+.strength-fill.is-strong {
+  width: 100%;
+  background-color: #16a34a;
+}
+
+.strength-text {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted, #5f748e);
+}
+
+.strength-text.is-weak {
+  color: #dc2626;
+}
+
+.strength-text.is-medium {
+  color: #b45309;
+}
+
+.strength-text.is-strong {
+  color: #15803d;
+}
+
+/* ---------- Checkbox, Links & Submit Button ---------- */
+.auth-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: var(--text-body, #2e435c);
+  cursor: pointer;
+}
+
+.auth-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--blue-accent, #1d5bb8);
+  cursor: pointer;
+}
+
+.auth-text-link {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--blue-accent, #1d5bb8);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 0.1rem 0.2rem;
+  border-radius: 4px;
+}
+
+.auth-text-link:hover {
+  color: var(--blue-accent-hover, #154794);
+}
+
+.auth-submit-btn {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding-block: 0.85rem;
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.auth-switch-note {
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--text-muted, #5f748e);
+  margin-top: 0.25rem;
+}
+
+/* ---------- Inline Status Box (Loading / Error / Success) ---------- */
+.auth-status {
+  display: none;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm, 6px);
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.auth-status.is-visible {
+  display: block;
+}
+
+.auth-status.is-error {
+  background-color: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+}
+
+.auth-status.is-loading {
+  background-color: var(--bg-sky-soft, #eaf1fa);
+  border: 1px solid var(--blue-border, #c9daec);
+  color: var(--blue-primary, #144272);
+}
+
+.auth-status.is-success {
+  background-color: #ecfdf5;
+  border: 1px solid #86efac;
+  color: #166534;
+}
+
+/* ---------- Forgot Password Modal Popup ---------- */
+.auth-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background-color: rgba(9, 29, 61, 0.58);
+  backdrop-filter: blur(4px);
+}
+
+.auth-modal-backdrop.is-open {
+  display: flex;
+}
+
+.auth-modal-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  background-color: var(--bg-white, #ffffff);
+  border: 1.5px solid var(--blue-border, #c9daec);
+  border-radius: var(--radius-lg, 18px);
+  padding: 2rem 1.75rem;
+  box-shadow: var(--shadow-card, 0 20px 44px -16px rgba(15, 44, 89, 0.16));
+}
+
+.auth-modal-close {
+  position: absolute;
+  top: 0.95rem;
+  right: 1rem;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill, 999px);
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--text-primary, #0f2c59);
+  background-color: var(--bg-sky-soft, #eaf1fa);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-modal-close:hover {
+  background-color: var(--blue-border, #c9daec);
+}
+
+.auth-modal-eyebrow {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--blue-accent, #1d5bb8);
+  margin-bottom: 0.3rem;
+}
+
+.auth-modal-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--text-primary, #0f2c59);
+  margin-bottom: 0.45rem;
+}
+
+.auth-modal-desc {
+  font-size: 0.88rem;
+  color: var(--text-body, #2e435c);
+  margin-bottom: 1.25rem;
+}
+
+/* ---------- Mobile Full-Width Card ---------- */
+@media (max-width: 600px) {
+  .auth-main {
+    padding: 0;
+    align-items: stretch;
+    background: var(--bg-white, #ffffff);
+  }
+
+  .auth-card {
+    max-width: 100%;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    box-shadow: none;
+  }
+
+  .auth-panel {
+    padding: 1.6rem 1.25rem 2rem;
+  }
+}

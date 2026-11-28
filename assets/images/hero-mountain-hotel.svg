@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" fill="none" role="img" aria-label="Modern white luxury hotel with blue mountain peaks behind it">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D7E7FA" />
+      <stop offset="65%" stop-color="#EEF5FD" />
+      <stop offset="100%" stop-color="#FFFFFF" />
+    </linearGradient>
+    <linearGradient id="mtnBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3B74B8" />
+      <stop offset="100%" stop-color="#8CB5E5" />
+    </linearGradient>
+    <linearGradient id="mtnMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#144272" />
+      <stop offset="100%" stop-color="#2D62A3" />
+    </linearGradient>
+    <linearGradient id="hotelShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#EAF1FA" />
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="800" height="540" fill="url(#skyGrad)" />
+
+  <!-- Soft sun disc & clouds -->
+  <circle cx="215" cy="125" r="46" fill="#FFFFFF" opacity="0.85" />
+  <path d="M510 102c18-16 48-15 65 2 14-5 31 2 37 16H496c3-9 8-14 14-18Z" fill="#FFFFFF" opacity="0.75" />
+
+  <!-- Distant Blue Mountain Range -->
+  <path d="M0 390 L135 205 L245 295 L385 135 L525 265 L645 160 L800 320 L800 540 L0 540 Z" fill="url(#mtnBack)" />
+  <!-- Snow caps on distant peaks -->
+  <path d="M385 135 L335 194 L370 184 L392 204 L415 182 L438 192 Z" fill="#FFFFFF" opacity="0.92" />
+  <path d="M645 160 L604 205 L632 197 L652 214 L675 198 Z" fill="#FFFFFF" opacity="0.88" />
+
+  <!-- Midground Deep Sapphire Mountain Range -->
+  <path d="M0 430 L170 250 L290 340 L445 210 L595 330 L740 230 L800 285 L800 540 L0 540 Z" fill="url(#mtnMid)" />
+
+  <!-- Ground / Courtyard Terrace -->
+  <rect x="0" y="472" width="800" height="68" fill="#0F2C59" />
+  <rect x="0" y="472" width="800" height="6" fill="#1D5BB8" />
+
+  <!-- Main Luxury Hotel Building (Multi-story modern architecture matching sketch) -->
+  <!-- Left Wing -->
+  <rect x="215" y="215" width="235" height="257" fill="url(#hotelShade)" stroke="#0F2C59" stroke-width="2.5" />
+  <rect x="210" y="206" width="245" height="12" fill="#0F2C59" />
+
+  <!-- Center Tall Tower -->
+  <rect x="440" y="155" width="165" height="317" fill="#FFFFFF" stroke="#0F2C59" stroke-width="2.5" />
+  <rect x="434" y="145" width="177" height="13" fill="#0F2C59" />
+
+  <!-- Right Wing -->
+  <rect x="605" y="245" width="145" height="227" fill="#F2F7FD" stroke="#0F2C59" stroke-width="2.5" />
+  <rect x="600" y="236" width="155" height="11" fill="#0F2C59" />
+
+  <!-- Left Wing Balconies & Floor Lines -->
+  <g stroke="#0F2C59" stroke-width="1.8">
+    <line x1="215" y1="266" x2="440" y2="266" />
+    <line x1="215" y1="316" x2="440" y2="316" />
+    <line x1="215" y1="366" x2="440" y2="366" />
+    <line x1="215" y1="416" x2="440" y2="416" />
+  </g>
+  <g fill="#2D62A3" opacity="0.82">
+    <rect x="234" y="230" width="38" height="26" rx="2" />
+    <rect x="286" y="230" width="38" height="26" rx="2" />
+    <rect x="338" y="230" width="38" height="26" rx="2" />
+    <rect x="390" y="230" width="36" height="26" rx="2" />
+
+    <rect x="234" y="280" width="38" height="26" rx="2" />
+    <rect x="286" y="280" width="38" height="26" rx="2" />
+    <rect x="338" y="280" width="38" height="26" rx="2" />
+    <rect x="390" y="280" width="36" height="26" rx="2" />
+
+    <rect x="234" y="330" width="38" height="26" rx="2" />
+    <rect x="286" y="330" width="38" height="26" rx="2" />
+    <rect x="338" y="330" width="38" height="26" rx="2" />
+    <rect x="390" y="330" width="36" height="26" rx="2" />
+
+    <rect x="234" y="380" width="38" height="26" rx="2" />
+    <rect x="286" y="380" width="38" height="26" rx="2" />
+    <rect x="338" y="380" width="38" height="26" rx="2" />
+    <rect x="390" y="380" width="36" height="26" rx="2" />
+  </g>
+
+  <!-- Center Tower Horizontal Bands & Windows -->
+  <g stroke="#0F2C59" stroke-width="1.8">
+    <line x1="440" y1="208" x2="605" y2="208" />
+    <line x1="440" y1="260" x2="605" y2="260" />
+    <line x1="440" y1="312" x2="605" y2="312" />
+    <line x1="440" y1="364" x2="605" y2="364" />
+    <line x1="440" y1="416" x2="605" y2="416" />
+  </g>
+  <g fill="#1D5BB8" opacity="0.88">
+    <rect x="458" y="170" width="56" height="28" rx="2" />
+    <rect x="530" y="170" width="56" height="28" rx="2" />
+
+    <rect x="458" y="222" width="56" height="28" rx="2" />
+    <rect x="530" y="222" width="56" height="28" rx="2" />
+
+    <rect x="458" y="274" width="56" height="28" rx="2" />
+    <rect x="530" y="274" width="56" height="28" rx="2" />
+
+    <rect x="458" y="326" width="56" height="28" rx="2" />
+    <rect x="530" y="326" width="56" height="28" rx="2" />
+
+    <rect x="458" y="378" width="56" height="28" rx="2" />
+    <rect x="530" y="378" width="56" height="28" rx="2" />
+  </g>
+
+  <!-- Grand Lobby Arch Entrance -->
+  <path d="M490 472 V442 C490 426 504 418 522 418 C540 418 554 426 554 442 V472 Z" fill="#0F2C59" />
+  <path d="M500 472 V445 C500 434 510 428 522 428 C534 428 544 434 544 445 V472 Z" fill="#9BC2EE" />
+
+  <!-- Right Wing Windows -->
+  <g stroke="#0F2C59" stroke-width="1.6">
+    <line x1="605" y1="298" x2="750" y2="298" />
+    <line x1="605" y1="354" x2="750" y2="354" />
+    <line x1="605" y1="412" x2="750" y2="412" />
+  </g>
+  <g fill="#3B74B8" opacity="0.8">
+    <rect x="624" y="260" width="42" height="28" rx="2" />
+    <rect x="684" y="260" width="42" height="28" rx="2" />
+    <rect x="624" y="314" width="42" height="28" rx="2" />
+    <rect x="684" y="314" width="42" height="28" rx="2" />
+    <rect x="624" y="370" width="42" height="28" rx="2" />
+    <rect x="684" y="370" width="42" height="28" rx="2" />
+  </g>
+</svg>

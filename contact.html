@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact & FAQs — Book Inn</title>
+    <meta name="description" content="Get in touch with Book Inn — phone, email, or message. Find answers to our most common questions." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="Book Inn Home">
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="33" height="33" rx="8" stroke="#0F2C59" stroke-width="1.8"/>
+            <path d="M10 26V14C10 9.58 13.58 6 18 6C22.42 6 26 9.58 26 14V26" stroke="#1D5BB8" stroke-width="1.8"/>
+            <line x1="8" y1="26" x2="28" y2="26" stroke="#0F2C59" stroke-width="1.8"/>
+          </svg>
+          <span class="brand-name">Book Inn</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="offers.html" class="nav-link">Offers</a>
+          <a href="contact.html" class="nav-link is-active">Contact</a>
+        </nav>
+        <button type="button" id="mobile-menu-toggle" class="mobile-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+      <div id="mobile-drawer" class="mobile-drawer">
+        <nav class="nav-links" aria-label="Mobile">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="offers.html" class="nav-link">Offers</a>
+          <a href="contact.html" class="nav-link is-active">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Banner -->
+      <section class="contact-banner">
+        <div class="container contact-banner-inner">
+          <h1>Get in Touch</h1>
+          <p>Our concierge team is here around the clock — reach us by phone, email, or drop us a message below.</p>
+        </div>
+      </section>
+
+      <!-- Contact Us + Form -->
+      <section id="contact-section">
+        <div class="container contact-layout">
+
+          <!-- Left: Contact Details -->
+          <aside class="contact-info-panel">
+            <h2>Contact Us</h2>
+
+            <img
+              src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&q=75&fit=crop"
+              alt="Book Inn concierge desk"
+              class="contact-info-img"
+            />
+
+            <div class="info-item">
+              <div class="info-icon">📞</div>
+              <div>
+                <div class="info-label">Phone</div>
+                <div class="info-value">+92 300 1234513</div>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">✉️</div>
+              <div>
+                <div class="info-label">Email</div>
+                <div class="info-value">support@bookinn.com</div>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">📍</div>
+              <div>
+                <div class="info-label">Address</div>
+                <div class="info-value">123 Travel Street, F-7, Islamabad, Pakistan</div>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">🕐</div>
+              <div>
+                <div class="info-label">Hours</div>
+                <div class="info-value">24 / 7 — We're always here for you</div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right: Message Form -->
+          <div class="message-form-card">
+            <h2>Send us a Message</h2>
+            <p>Fill in the form and we'll get back to you within 2 hours.</p>
+
+            <form id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-name" class="form-label">Name</label>
+                  <input type="text" id="contact-name" class="form-input" placeholder="Your full name" required />
+                </div>
+                <div class="form-group">
+                  <label for="contact-email" class="form-label">Email Address</label>
+                  <input type="email" id="contact-email" class="form-input" placeholder="you@example.com" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-phone" class="form-label">Phone (optional)</label>
+                <input type="tel" id="contact-phone" class="form-input" placeholder="+92 300 0000000" />
+              </div>
+
+              <div class="form-group">
+                <label for="contact-subject" class="form-label">Subject</label>
+                <select id="contact-subject" class="form-input">
+                  <option value="Booking Inquiry">Booking Inquiry</option>
+                  <option value="Cancellation / Refund">Cancellation / Refund</option>
+                  <option value="Group Booking">Group Booking</option>
+                  <option value="Feedback">Feedback</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label">Your Message</label>
+                <textarea id="contact-message" class="form-input" placeholder="Tell us how we can help you…" required></textarea>
+              </div>
+
+              <button type="submit" class="form-submit">Send Message →</button>
+              <div id="form-success" class="form-success" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section" id="faqs">
+        <div class="container">
+          <div class="faq-section-header">
+            <p class="section-eyebrow">❓ FAQ</p>
+            <h2 class="section-heading">Frequently Asked Questions</h2>
+          </div>
+
+          <div class="faq-list">
+
+            <div class="faq-item open">
+              <button class="faq-trigger" aria-expanded="true">
+                <span>How can I book a hotel?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                Simply go to our Home page, enter your destination, check-in/check-out dates and number of guests, then hit <strong>Search</strong>. Select your preferred property and confirm — it takes under 2 minutes!
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                <span>Can I cancel my reservation?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                Yes. Most Book Inn hotels offer free cancellation up to 24 hours before your check-in date. You can cancel directly from your booking confirmation email or by contacting our support team.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                <span>How can I receive my booking confirmation?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                Your booking confirmation is sent instantly to the email address you provide during checkout. If you don't see it within 5 minutes, please check your spam folder or contact us at support@bookinn.com.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                <span>Do you offer group bookings?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                Absolutely! For groups of 10 or more we offer special negotiated rates, dedicated account managers and flexible payment terms. Contact us at <strong>+92 300 1234513</strong> or fill in the form above and select <em>Group Booking</em> as your subject.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                <span>Are the prices on Book Inn the best available?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                We guarantee the best prices on our platform. If you find the same room cheaper elsewhere within 24 hours of booking, we'll match it and offer an additional 5% discount.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                <span>What payment methods do you accept?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                We accept all major credit/debit cards (Visa, Mastercard), JazzCash, Easypaisa, and bank transfers for corporate accounts.
+              </div>
+            </div>
+
+          </div><!-- /faq-list -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-bar">
+        <a href="index.html" class="footer-brand">Book Inn</a>
+        <nav class="footer-links-inline" aria-label="Footer">
+          <a href="about.html">About us</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="contact.html">Contact</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="contact.html#faqs">FAQs</a>
+        </nav>
+      </div>
+    </footer>
+
+    <div id="app-toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="assets/js/contact.js"></script>
+  </body>
+</html>

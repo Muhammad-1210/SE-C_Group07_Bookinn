@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment</title>
+  <!-- Google Fonts for Book Inn header & UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Shared Bookinn member styles -->
+  <link rel="stylesheet" href="../css/member4.css">
+</head>
+<body>
+  <!-- Shared Header -->
+  <header class="bookinn-header">
+    <nav class="navbar navbar-expand-md py-3" aria-label="Primary Navigation">
+      <div class="container">
+        <a class="bookinn-brand" href="../index.html" aria-label="Book Inn Home">
+          <svg class="bookinn-logo-icon" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="33" height="33" rx="8" stroke="#1B3A5C" stroke-width="2" />
+            <path d="M10 27V15C10 10.58 13.58 7 18 7C22.42 7 26 10.58 26 15V27" stroke="#1B3A5C" stroke-width="2" />
+            <line x1="7" y1="27" x2="29" y2="27" stroke="#1B3A5C" stroke-width="2" />
+          </svg>
+          <span class="bookinn-brand-text">Book Inn</span>
+        </a>
+
+        <button
+          class="navbar-toggler bookinn-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+          <ul class="navbar-nav bookinn-nav-list mt-3 mt-md-0">
+            <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="hotels.html">Hotels</a></li>
+            <li class="nav-item"><a class="nav-link" href="destinations.html">Destinations</a></li>
+            <li class="nav-item"><a class="nav-link" href="offers.html">Offers</a></li>
+            <li class="nav-item"><a class="nav-link" href="my-bookings.html">My Bookings</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="py-4 py-md-5">
+    <div class="container">
+      <!-- Shown when no currentBooking exists in localStorage -->
+      <section id="noBookingState" class="bookinn-card p-4 p-md-5 text-center d-none" aria-live="polite">
+        <h1 class="page-heading h2 mb-2">No booking found</h1>
+        <p class="summary-muted mb-4">
+          Please select a hotel room and enter your stay details before proceeding to payment.
+        </p>
+        <a href="hotels.html" class="btn btn-bookinn-orange">Browse Hotels</a>
+      </section>
+
+      <!-- Main payment workflow -->
+      <div id="paymentContent">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+          <h1 class="page-heading h2 mb-0">Payment</h1>
+          <div id="countdownBadge" class="timer-badge" aria-live="off">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15 14"></polyline>
+            </svg>
+            <span>Time left to complete payment: <strong id="countdownText">10:00</strong></span>
+          </div>
+        </div>
+
+        <div id="timerExpiredAlert" class="alert alert-danger d-none mb-4" role="alert">
+          Your 10-minute payment hold expired. You may still review and submit your booking or return to the booking page.
+        </div>
+
+        <!-- Two columns on desktop, stacked on mobile -->
+        <div class="row g-4 align-items-start">
+          <!-- Left Column: Payment Form -->
+          <section class="col-12 col-lg-7" aria-labelledby="payment-method-heading">
+            <div class="bookinn-card p-3 p-md-4">
+              <h2 id="payment-method-heading" class="section-heading mb-3">Choose Payment Method</h2>
+
+              <!-- Payment Method Tabs -->
+              <div class="payment-tabs mb-4" role="tablist" aria-label="Payment Methods">
+                <button
+                  type="button"
+                  id="tab-Card"
+                  class="payment-tab-btn active"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="panel-Card"
+                  data-method="Card"
+                >Card</button>
+                <button
+                  type="button"
+                  id="tab-JazzCash"
+                  class="payment-tab-btn"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="panel-JazzCash"
+                  data-method="JazzCash"
+                >JazzCash</button>
+                <button
+                  type="button"
+                  id="tab-Easypaisa"
+                  class="payment-tab-btn"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="panel-Easypaisa"
+                  data-method="Easypaisa"
+                >Easypaisa</button>
+                <button
+                  type="button"
+                  id="tab-PayAtHotel"
+                  class="payment-tab-btn"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="panel-PayAtHotel"
+                  data-method="Pay at Hotel"
+                >Pay at Hotel</button>
+              </div>
+
+              <form id="paymentForm" novalidate>
+                <!-- Card Panel -->
+                <div id="panel-Card" class="payment-panel" role="tabpanel" aria-labelledby="tab-Card">
+                  <div class="mb-3">
+                    <label for="cardHolder" class="form-label">Card Holder Name</label>
+                    <input
+                      type="text"
+                      id="cardHolder"
+                      name="cardHolder"
+                      class="form-control"
+                      placeholder="e.g. Ayesha Khan"
+                      autocomplete="cc-name"
+                      aria-describedby="cardHolderError"
+                    >
+                    <div id="cardHolderError" class="field-error" role="alert"></div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="cardNumber" class="form-label">Card Number</label>
+                    <input
+                      type="text"
+                      id="cardNumber"
+                      name="cardNumber"
+                      class="form-control"
+                      placeholder="1234 5678 9012 3456"
+                      inputmode="numeric"
+                      maxlength="19"
+                      autocomplete="cc-number"
+                      aria-describedby="cardNumberError"
+                    >
+                    <div id="cardNumberError" class="field-error" role="alert"></div>
+                  </div>
+
+                  <div class="row g-3 mb-3">
+                    <div class="col-12 col-sm-6">
+                      <label for="cardExpiry" class="form-label">Expiry (MM/YY)</label>
+                      <input
+                        type="text"
+                        id="cardExpiry"
+                        name="cardExpiry"
+                        class="form-control"
+                        placeholder="MM/YY"
+                        inputmode="numeric"
+                        maxlength="5"
+                        autocomplete="cc-exp"
+                        aria-describedby="cardExpiryError"
+                      >
+                      <div id="cardExpiryError" class="field-error" role="alert"></div>
+                    </div>
+
+                    <div class="col-12 col-sm-6">
+                      <label for="cardCvv" class="form-label">CVV</label>
+                      <input
+                        type="password"
+                        id="cardCvv"
+                        name="cardCvv"
+                        class="form-control"
+                        placeholder="123"
+                        inputmode="numeric"
+                        maxlength="3"
+                        autocomplete="cc-csc"
+                        aria-describedby="cardCvvError"
+                      >
+                      <div id="cardCvvError" class="field-error" role="alert"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- JazzCash Panel -->
+                <div id="panel-JazzCash" class="payment-panel d-none" role="tabpanel" aria-labelledby="tab-JazzCash">
+                  <p class="summary-muted mb-3">
+                    Enter your registered JazzCash mobile account number to approve the payment prompt on your phone.
+                  </p>
+                  <div class="mb-3">
+                    <label for="jazzcashPhone" class="form-label">JazzCash Mobile Number</label>
+                    <input
+                      type="tel"
+                      id="jazzcashPhone"
+                      name="jazzcashPhone"
+                      class="form-control"
+                      placeholder="03001234567"
+                      autocomplete="tel"
+                      aria-describedby="jazzcashPhoneError"
+                    >
+                    <div id="jazzcashPhoneError" class="field-error" role="alert"></div>
+                  </div>
+                </div>
+
+                <!-- Easypaisa Panel -->
+                <div id="panel-Easypaisa" class="payment-panel d-none" role="tabpanel" aria-labelledby="tab-Easypaisa">
+                  <p class="summary-muted mb-3">
+                    Enter your registered Easypaisa mobile account number to complete payment via MPIN confirmation.
+                  </p>
+                  <div class="mb-3">
+                    <label for="easypaisaPhone" class="form-label">Easypaisa Mobile Number</label>
+                    <input
+                      type="tel"
+                      id="easypaisaPhone"
+                      name="easypaisaPhone"
+                      class="form-control"
+                      placeholder="03451234567"
+                      autocomplete="tel"
+                      aria-describedby="easypaisaPhoneError"
+                    >
+                    <div id="easypaisaPhoneError" class="field-error" role="alert"></div>
+                  </div>
+                </div>
+
+                <!-- Pay at Hotel Panel -->
+                <div id="panel-PayAtHotel" class="payment-panel d-none" role="tabpanel" aria-labelledby="tab-PayAtHotel">
+                  <div class="bg-white border rounded-3 p-3 mb-3">
+                    <p class="mb-1 fw-semibold">Pay directly at the hotel reception</p>
+                    <p class="summary-muted mb-0">
+                      No advance card or wallet details are required now. You can settle the full amount in cash (Rs.) or by card when you check in.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Cancellation Policy Accordion -->
+                <div class="accordion policy-accordion mb-3" id="policyAccordion">
+                  <div class="accordion-item">
+                    <h3 class="accordion-header" id="policyHeader">
+                      <button
+                        class="accordion-button collapsed"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#policyBody"
+                        aria-expanded="false"
+                        aria-controls="policyBody"
+                      >
+                        View Cancellation Policy
+                      </button>
+                    </h3>
+                    <div
+                      id="policyBody"
+                      class="accordion-collapse collapse"
+                      aria-labelledby="policyHeader"
+                      data-bs-parent="#policyAccordion"
+                    >
+                      <div class="accordion-body small summary-muted">
+                        Free cancellation is available up to 48 hours before your scheduled check-in date.
+                        Cancellations made within 48 hours of check-in, or no-shows, incur a charge equal to
+                        the first night's room rate plus applicable tax. Refunds for online payments are
+                        processed within 5 to 7 business days.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Policy Acceptance Checkbox -->
+                <div class="mb-4">
+                  <div class="form-check">
+                    <input
+                      type="checkbox"
+                      id="policyCheck"
+                      class="form-check-input"
+                      aria-describedby="policyError"
+                    >
+                    <label for="policyCheck" class="form-check-label fw-semibold">
+                      I accept the cancellation policy
+                    </label>
+                  </div>
+                  <div id="policyError" class="field-error" role="alert"></div>
+                </div>
+
+                <!-- Submit & Back Link -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                  <a href="booking.html" class="back-link">Back to Booking</a>
+                  <button type="submit" id="payNowBtn" class="btn btn-bookinn-orange">Pay Now</button>
+                </div>
+
+                <!-- Secure payment note -->
+                <div class="secure-note">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                  </svg>
+                  <span>Secure payment &mdash; your card details are never stored.</span>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- Right Column: Booking Summary (rendered by JS) -->
+          <aside class="col-12 col-lg-5" aria-labelledby="payment-summary-heading">
+            <div class="bookinn-card p-3 p-md-4">
+              <h2 id="payment-summary-heading" class="section-heading mb-3">Booking Summary</h2>
+
+              <div id="paymentSummary" aria-live="polite"></div>
+
+              <!-- Discount code box -->
+              <div class="mt-3 pt-3 border-top">
+                <label for="discountCodeInput" class="form-label">Discount Code</label>
+                <div class="input-group">
+                  <input
+                    type="text"
+                    id="discountCodeInput"
+                    class="form-control"
+                    placeholder="Enter SAVE10 or WELCOME500"
+                    aria-describedby="discountFeedback"
+                  >
+                  <button type="button" id="applyDiscountBtn" class="btn btn-bookinn-navy px-3">Apply</button>
+                </div>
+                <div id="discountFeedback" class="field-error" role="alert"></div>
+              </div>
+
+              <!-- Price breakdown -->
+              <div id="priceBreakdown" class="mt-2" aria-live="polite"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Confirmation Modal -->
+  <div
+    class="modal fade"
+    id="confirmPaymentModal"
+    tabindex="-1"
+    aria-labelledby="confirmModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5 fw-bold" id="confirmModalTitle">Confirm Payment</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p id="confirmModalBody" class="mb-0 fw-semibold"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" id="confirmPayBtn" class="btn btn-bookinn-orange">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Footer -->
+  <footer class="bookinn-footer py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span class="fw-bold">Bookinn</span>
+      <nav aria-label="Footer Navigation" class="d-flex flex-wrap align-items-center gap-2">
+        <a href="contact.html">Contact</a>
+        <span aria-hidden="true">|</span>
+        <a href="faq.html">FAQ</a>
+        <span aria-hidden="true">|</span>
+        <span>2026 Bookinn</span>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Payment page logic -->
+  <script src="../js/payment.js"></script>
+</body>
+</html>

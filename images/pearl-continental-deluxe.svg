@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="roomTitle roomDesc">
+  <title id="roomTitle">Pearl Continental Lahore Deluxe Room</title>
+  <desc id="roomDesc">Illustration of a bright luxury hotel room with a king bed, warm lamps, and city skyline window view.</desc>
+  <defs>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6F8FA" />
+      <stop offset="100%" stop-color="#E5E9F0" />
+    </linearGradient>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1B3A5C" />
+      <stop offset="100%" stop-color="#4B79A1" />
+    </linearGradient>
+    <linearGradient id="blanketGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1B3A5C" />
+      <stop offset="100%" stop-color="#274E7A" />
+    </linearGradient>
+  </defs>
+
+  <!-- Room backdrop -->
+  <rect width="800" height="390" fill="url(#wallGrad)" />
+  <rect y="390" width="800" height="110" fill="#D5DCE4" />
+
+  <!-- Window with Lahore evening skyline -->
+  <rect x="470" y="55" width="250" height="210" rx="8" fill="#1B3A5C" />
+  <rect x="480" y="65" width="230" height="190" rx="4" fill="url(#skyGrad)" />
+  <rect x="500" y="185" width="28" height="70" fill="#132A44" />
+  <rect x="536" y="160" width="34" height="95" fill="#163150" />
+  <rect x="580" y="175" width="30" height="80" fill="#132A44" />
+  <rect x="620" y="148" width="38" height="107" fill="#163150" />
+  <rect x="666" y="190" width="28" height="65" fill="#132A44" />
+  <circle cx="665" cy="105" r="14" fill="#F28C28" opacity="0.9" />
+  <line x1="595" y1="65" x2="595" y2="255" stroke="#EEF0F3" stroke-width="4" />
+
+  <!-- Framed artwork -->
+  <rect x="130" y="75" width="180" height="115" rx="6" fill="#FFFFFF" stroke="#1B3A5C" stroke-width="4" />
+  <rect x="145" y="90" width="150" height="85" fill="#EEF0F3" />
+  <path d="M155 165 L195 120 L230 150 L255 130 L285 165 Z" fill="#1B3A5C" opacity="0.85" />
+  <circle cx="255" cy="112" r="10" fill="#F28C28" />
+
+  <!-- Headboard -->
+  <rect x="85" y="215" width="330" height="130" rx="12" fill="#1B3A5C" />
+  <rect x="98" y="228" width="304" height="104" rx="8" fill="#254A73" />
+
+  <!-- Pillows -->
+  <rect x="120" y="245" width="115" height="52" rx="12" fill="#FFFFFF" />
+  <rect x="265" y="245" width="115" height="52" rx="12" fill="#FFFFFF" />
+
+  <!-- Mattress & Blanket -->
+  <rect x="75" y="290" width="350" height="120" rx="10" fill="#FFFFFF" stroke="#CBD4DF" stroke-width="2" />
+  <rect x="75" y="330" width="350" height="82" rx="8" fill="url(#blanketGrad)" />
+  <rect x="75" y="325" width="350" height="16" fill="#F28C28" />
+
+  <!-- Nightstand & Lamp -->
+  <rect x="445" y="325" width="90" height="85" rx="6" fill="#1B3A5C" />
+  <rect x="455" y="338" width="70" height="24" rx="3" fill="#274E7A" />
+  <rect x="455" y="370" width="70" height="24" rx="3" fill="#274E7A" />
+  <rect x="485" y="295" width="10" height="30" fill="#8C99A8" />
+  <polygon points="462,295 518,295 506,258 474,258" fill="#F28C28" />
+
+  <!-- Label badge -->
+  <rect x="40" y="432" width="340" height="44" rx="22" fill="#1B3A5C" />
+  <text x="64" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" fill="#FFFFFF">
+    Pearl Continental Lahore &bull; Deluxe Room
+  </text>
+</svg>

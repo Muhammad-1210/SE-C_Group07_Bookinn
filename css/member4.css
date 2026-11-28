@@ -1,0 +1,462 @@
+/* Shared styles for Bookinn booking, payment, and confirmation pages */
+:root {
+  --bookinn-navy: #1B3A5C;
+  --bookinn-navy-dark: #132A44;
+  --bookinn-orange: #F28C28;
+  --bookinn-orange-hover: #DF7B18;
+  --bookinn-grey: #EEF0F3;
+  --bookinn-green: #2E9E5B;
+  --bookinn-red: #D64545;
+  --bookinn-white: #FFFFFF;
+  --bookinn-border: #D0D7E0;
+  --bookinn-text-muted: #4A5A6D;
+}
+
+body {
+  background-color: var(--bookinn-white);
+  color: var(--bookinn-navy);
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Visible focus outline for keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--bookinn-orange);
+  outline-offset: 2px;
+}
+
+/* Shared header */
+.bookinn-header {
+  background-color: var(--bookinn-white);
+  border-bottom: 1px solid #D9E2EC;
+  box-shadow: none;
+}
+
+.bookinn-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--bookinn-navy);
+}
+
+.bookinn-brand:hover {
+  color: var(--bookinn-navy);
+}
+
+.bookinn-logo-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.bookinn-brand-text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--bookinn-navy);
+}
+
+.bookinn-nav-list {
+  gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .bookinn-nav-list {
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .bookinn-nav-list {
+    gap: 32px;
+  }
+}
+
+.bookinn-header .nav-link {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--bookinn-navy);
+  padding: 0.45rem 0;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.bookinn-header .nav-link:hover {
+  color: #2563EB;
+}
+
+.bookinn-header .nav-link.active {
+  color: var(--bookinn-navy);
+  font-weight: 700;
+  border-bottom: 2px solid #2563EB;
+}
+
+.bookinn-toggler {
+  border: 1px solid #D9E2EC;
+  padding: 0.4rem 0.6rem;
+}
+
+.bookinn-toggler:focus {
+  box-shadow: none;
+}
+
+/* Headings */
+.page-heading {
+  color: var(--bookinn-navy);
+  font-weight: 700;
+}
+
+.section-heading {
+  color: var(--bookinn-navy);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Cards */
+.bookinn-card {
+  background-color: var(--bookinn-grey);
+  border: 1px solid var(--bookinn-border);
+  border-radius: 12px;
+}
+
+/* Form controls */
+.form-label {
+  color: var(--bookinn-navy);
+  font-weight: 600;
+}
+
+.form-control {
+  background-color: var(--bookinn-white);
+  border: 1.5px solid #B8C2CE;
+  color: var(--bookinn-navy);
+}
+
+.form-control:focus {
+  border-color: var(--bookinn-navy);
+  box-shadow: 0 0 0 0.2rem rgba(27, 58, 92, 0.18);
+}
+
+.form-control.is-invalid-field {
+  border-color: var(--bookinn-red);
+}
+
+.field-error {
+  color: var(--bookinn-red);
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: 0.3rem;
+  min-height: 1.2em;
+}
+
+/* Guest counter */
+.guest-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: var(--bookinn-white);
+  border: 1.5px solid #B8C2CE;
+  border-radius: 8px;
+  padding: 0.35rem 0.6rem;
+}
+
+.btn-stepper {
+  background-color: var(--bookinn-navy);
+  color: var(--bookinn-white);
+  border: none;
+  border-radius: 6px;
+  width: 34px;
+  height: 34px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.btn-stepper:hover:not(:disabled) {
+  background-color: var(--bookinn-navy-dark);
+}
+
+.btn-stepper:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.guest-count-text {
+  min-width: 2rem;
+  text-align: center;
+  font-weight: 700;
+  color: var(--bookinn-navy);
+}
+
+/* Primary orange CTA button */
+.btn-bookinn-orange {
+  background-color: var(--bookinn-orange);
+  color: var(--bookinn-navy);
+  border: none;
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+}
+
+.btn-bookinn-orange:hover,
+.btn-bookinn-orange:focus-visible {
+  background-color: var(--bookinn-orange-hover);
+  color: var(--bookinn-navy-dark);
+}
+
+.back-link {
+  color: var(--bookinn-navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.back-link:hover {
+  color: var(--bookinn-orange-hover);
+}
+
+/* Summary card */
+.summary-room-img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--bookinn-border);
+  background-color: var(--bookinn-white);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.4rem;
+  color: var(--bookinn-navy);
+}
+
+.summary-muted {
+  color: var(--bookinn-text-muted);
+}
+
+.summary-total {
+  border-top: 2px solid var(--bookinn-border);
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* Status helpers for payment & confirmation */
+.text-success-bookinn {
+  color: var(--bookinn-green);
+}
+
+.badge-success-bookinn {
+  background-color: var(--bookinn-green);
+  color: var(--bookinn-white);
+}
+
+/* Payment method tabs */
+.payment-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.payment-tab-btn {
+  background-color: var(--bookinn-white);
+  color: var(--bookinn-navy);
+  border: 1.5px solid var(--bookinn-border);
+  border-radius: 8px;
+  padding: 0.55rem 0.95rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.payment-tab-btn:hover {
+  border-color: var(--bookinn-navy);
+}
+
+.payment-tab-btn.active {
+  background-color: var(--bookinn-navy);
+  color: var(--bookinn-white);
+  border-color: var(--bookinn-navy);
+}
+
+/* Countdown badge & secure payment note */
+.timer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--bookinn-grey);
+  border: 1px solid var(--bookinn-border);
+  color: var(--bookinn-navy);
+  border-radius: 8px;
+  padding: 0.45rem 0.85rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.timer-badge.is-expired {
+  border-color: var(--bookinn-red);
+  color: var(--bookinn-red);
+}
+
+.secure-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--bookinn-text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Cancellation policy accordion */
+.policy-accordion .accordion-item {
+  background-color: var(--bookinn-white);
+  border: 1px solid var(--bookinn-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.policy-accordion .accordion-button {
+  background-color: var(--bookinn-white);
+  color: var(--bookinn-navy);
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+}
+
+.policy-accordion .accordion-button:not(.collapsed) {
+  background-color: #F6F8FA;
+  color: var(--bookinn-navy);
+  box-shadow: none;
+}
+
+.policy-accordion .accordion-body {
+  padding: 0.9rem 1rem;
+}
+
+/* Secondary navy button (e.g. Apply discount / Browse Hotels) */
+.btn-bookinn-navy {
+  background-color: var(--bookinn-navy);
+  color: var(--bookinn-white);
+  border: none;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.btn-bookinn-navy:hover,
+.btn-bookinn-navy:focus-visible {
+  background-color: var(--bookinn-navy-dark);
+  color: var(--bookinn-white);
+}
+
+/* Progress bar (Details > Payment > Confirmed) */
+.booking-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+
+.progress-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  color: var(--bookinn-navy);
+}
+
+.progress-step-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--bookinn-green);
+  color: var(--bookinn-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.progress-step-sep {
+  color: var(--bookinn-text-muted);
+  font-weight: 700;
+}
+
+/* Confirmation icon & reference */
+.confirm-tick-circle {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background-color: var(--bookinn-green);
+  color: var(--bookinn-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.booking-ref-box {
+  display: inline-block;
+  background-color: var(--bookinn-grey);
+  border: 1.5px solid var(--bookinn-border);
+  border-radius: 10px;
+  padding: 0.65rem 1.35rem;
+}
+
+.booking-ref-code {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--bookinn-navy);
+}
+
+/* Print styles: hide header, footer, and action buttons */
+@media print {
+  .bookinn-header,
+  .bookinn-footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background-color: #FFFFFF;
+  }
+
+  .bookinn-card {
+    background-color: #FFFFFF;
+    border: 1px solid #999999;
+  }
+}
+
+/* Shared footer */
+.bookinn-footer {
+  background-color: var(--bookinn-navy);
+  color: var(--bookinn-white);
+  margin-top: auto;
+}
+
+.bookinn-footer a {
+  color: var(--bookinn-white);
+  text-decoration: none;
+}
+
+.bookinn-footer a:hover {
+  text-decoration: underline;
+}

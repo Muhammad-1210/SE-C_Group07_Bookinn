@@ -92,7 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
 
       <div class="wishlist-browse-footer">
-        <a href="hotels.html" class="btn btn-gold btn-lg">Browse More Hotels</a>
+        <a href="hotels.html" class="btn btn-primary btn-lg">Browse More Hotels</a>
       </div>
     `;
   }

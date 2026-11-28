@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Bookings — Book Inn</title>
+    <meta
+      name="description"
+      content="View, inspect, and manage your upcoming, past, and cancelled Book Inn hotel reservations."
+    />
+
+    <!-- Google Fonts matching index.html -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Shared theme CSS first, then page CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/my-bookings.css" />
+  </head>
+  <body>
+    <!-- Top Header (copied from index.html) -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="Book Inn Home">
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="33" height="33" rx="8" stroke="#0F2C59" stroke-width="1.8" />
+            <path d="M10 26V14C10 9.58 13.58 6 18 6C22.42 6 26 9.58 26 14V26" stroke="#1D5BB8" stroke-width="1.8" />
+            <line x1="8" y1="26" x2="28" y2="26" stroke="#0F2C59" stroke-width="1.8" />
+          </svg>
+          <span class="brand-name">Book Inn</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="offers.html" class="nav-link">Offers</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="mobile-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer">
+        <nav class="nav-links" aria-label="Mobile">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="offers.html" class="nav-link">Offers</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Bookings Area -->
+    <main class="bookings-main">
+      <section class="bookings-section" aria-labelledby="bookings-heading">
+        <div class="container">
+          <!-- Page Heading -->
+          <div class="bookings-header">
+            <div>
+              <p class="bookings-eyebrow">Reservations</p>
+              <h1 id="bookings-heading" class="bookings-title">My Bookings</h1>
+              <p class="bookings-subtitle">
+                Manage your upcoming stays, review past trips, and check cancelled reservations.
+              </p>
+            </div>
+            <a href="profile.html" class="btn bookings-profile-link">My Profile</a>
+          </div>
+
+          <!-- Green confirmation / status banner -->
+          <div id="bookings-status" class="bookings-status" role="status" aria-live="polite"></div>
+
+          <!-- Tabs container (populated by JS: Upcoming, Past, Cancelled) -->
+          <div
+            id="bookings-tabs"
+            class="bookings-tabs"
+            role="tablist"
+            aria-label="Booking status tabs"
+          ></div>
+
+          <!-- Booking cards panel (populated by JS) -->
+          <div
+            id="bookings-panel"
+            class="bookings-panel"
+            role="tabpanel"
+            aria-labelledby="tab-upcoming"
+          >
+            <div id="bookings-list" class="bookings-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (copied from index.html) -->
+    <footer class="site-footer">
+      <div class="container footer-bar">
+        <a href="index.html" class="footer-brand">Book Inn</a>
+
+        <nav class="footer-links-inline" aria-label="Footer">
+          <a href="contact.html">About us</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="contact.html">Contact</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="contact.html#faqs">FAQs</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- View Booking Details Popup -->
+    <div
+      id="details-modal"
+      class="bk-modal-backdrop"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="details-modal-title"
+    >
+      <div class="bk-modal-dialog">
+        <button
+          type="button"
+          id="details-modal-close"
+          class="bk-modal-close"
+          aria-label="Close booking details popup"
+        >
+          &times;
+        </button>
+
+        <p class="bk-modal-eyebrow">Booking Summary</p>
+        <h2 id="details-modal-title" class="bk-modal-title">Hotel Details</h2>
+
+        <div id="details-modal-body" class="details-body"></div>
+
+        <div class="bk-modal-actions">
+          <button type="button" id="details-modal-ok" class="btn btn--primary">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cancel Booking Confirmation Popup -->
+    <div
+      id="cancel-modal"
+      class="bk-modal-backdrop"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cancel-modal-title"
+    >
+      <div class="bk-modal-dialog bk-modal-dialog--sm">
+        <button
+          type="button"
+          id="cancel-modal-close"
+          class="bk-modal-close"
+          aria-label="Close cancel booking popup"
+        >
+          &times;
+        </button>
+
+        <p class="bk-modal-eyebrow bk-modal-eyebrow--danger">Confirm Cancellation</p>
+        <h2 id="cancel-modal-title" class="bk-modal-title">Cancel this booking?</h2>
+        <p id="cancel-modal-desc" class="bk-modal-desc">
+          Are you sure you want to cancel your reservation?
+        </p>
+
+        <div class="bk-modal-actions">
+          <button type="button" id="keep-booking-btn" class="btn btn-keep">
+            Keep Booking
+          </button>
+          <button type="button" id="confirm-cancel-btn" class="btn btn-cancel-confirm">
+            Yes, Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="app-toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Shared mobile menu script first, then page logic -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/my-bookings.js"></script>
+  </body>
+</html>

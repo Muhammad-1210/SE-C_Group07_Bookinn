@@ -1,0 +1,470 @@
+/* ==========================================================================
+   BookInn — My Bookings Page Styles
+   Built on top of assets/css/styles.css variables (Blue & White Theme)
+   ========================================================================== */
+
+.bookings-main {
+  flex: 1;
+  background: linear-gradient(180deg, var(--bg-ice, #f4f8fd) 0%, var(--bg-white, #ffffff) 260px);
+  padding-block: 2.5rem 3.5rem;
+}
+
+/* ---------- Page Header ---------- */
+.bookings-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.bookings-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--blue-accent, #1d5bb8);
+  margin-bottom: 0.25rem;
+}
+
+.bookings-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-primary, #0f2c59);
+  margin-bottom: 0.35rem;
+}
+
+.bookings-subtitle {
+  font-size: 0.96rem;
+  color: var(--text-muted, #5f748e);
+}
+
+.bookings-profile-link {
+  border: 1.5px solid var(--blue-border-strong, #0f2c59);
+  color: var(--text-primary, #0f2c59);
+  background-color: var(--bg-white, #ffffff);
+}
+
+.bookings-profile-link:hover {
+  background-color: var(--bg-sky-soft, #eaf1fa);
+}
+
+/* ---------- Green Confirmation Banner ---------- */
+.bookings-status {
+  display: none;
+  padding: 0.85rem 1.1rem;
+  margin-bottom: 1.25rem;
+  border-radius: var(--radius-md, 12px);
+  background-color: #ecfdf5;
+  border: 1.5px solid #86efac;
+  color: #166534;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.bookings-status.is-visible {
+  display: block;
+}
+
+/* ---------- Tabs (Upcoming, Past, Cancelled) ---------- */
+.bookings-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  border-bottom: 1.5px solid var(--blue-border, #c9daec);
+  padding-bottom: 0.9rem;
+  margin-bottom: 1.75rem;
+}
+
+.booking-tab-btn {
+  padding: 0.62rem 1.25rem;
+  border-radius: var(--radius-pill, 999px);
+  border: 1.5px solid var(--blue-border, #c9daec);
+  background-color: var(--bg-white, #ffffff);
+  color: var(--text-body, #2e435c);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color var(--transition, 200ms ease), color var(--transition, 200ms ease),
+    border-color var(--transition, 200ms ease);
+}
+
+.booking-tab-btn:hover {
+  background-color: var(--bg-sky-soft, #eaf1fa);
+  color: var(--text-primary, #0f2c59);
+}
+
+.booking-tab-btn.is-active {
+  background-color: var(--bg-navy, #0f2c59);
+  border-color: var(--bg-navy, #0f2c59);
+  color: var(--text-on-dark, #ffffff);
+}
+
+.booking-tab-btn:focus-visible {
+  outline: 2px solid var(--blue-accent, #1d5bb8);
+  outline-offset: 2px;
+}
+
+/* ---------- Booking Cards Grid ---------- */
+.bookings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 1.4rem;
+}
+
+.booking-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-white, #ffffff);
+  border: 1.5px solid var(--blue-border, #c9daec);
+  border-radius: var(--radius-lg, 18px);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft, 0 12px 32px -12px rgba(15, 44, 89, 0.12));
+  transition: transform var(--transition, 200ms ease), box-shadow var(--transition, 200ms ease);
+}
+
+.booking-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card, 0 20px 44px -16px rgba(15, 44, 89, 0.16));
+}
+
+.booking-card-media {
+  position: relative;
+  height: 185px;
+  background-color: var(--bg-sky-soft, #eaf1fa);
+  overflow: hidden;
+}
+
+.booking-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Status Pill Overlay */
+.status-badge {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  padding: 0.3rem 0.78rem;
+  border-radius: var(--radius-pill, 999px);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(15, 44, 89, 0.14);
+}
+
+.status-badge--upcoming {
+  background-color: var(--blue-accent, #1d5bb8);
+  color: #ffffff;
+}
+
+.status-badge--past {
+  background-color: #ecfdf5;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.status-badge--cancelled {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+}
+
+.booking-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.3rem 1.35rem;
+  gap: 0.9rem;
+}
+
+.booking-ref {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted, #5f748e);
+  letter-spacing: 0.04em;
+}
+
+.booking-hotel-name {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary, #0f2c59);
+  margin-top: 0.15rem;
+}
+
+.booking-room-type {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--blue-primary, #144272);
+  margin-top: 0.15rem;
+}
+
+.booking-dates-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  padding: 0.78rem 0.9rem;
+  background-color: var(--bg-ice, #f4f8fd);
+  border: 1px solid var(--blue-border, #c9daec);
+  border-radius: var(--radius-md, 12px);
+}
+
+.date-col-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted, #5f748e);
+}
+
+.date-col-value {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary, #0f2c59);
+  margin-top: 0.15rem;
+}
+
+.booking-card-footer {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--bg-sky-soft, #eaf1fa);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.booking-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.booking-price-label {
+  font-size: 0.82rem;
+  color: var(--text-muted, #5f748e);
+}
+
+.booking-price-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary, #0f2c59);
+}
+
+.booking-actions {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.booking-actions .btn {
+  flex: 1;
+  min-width: 120px;
+  padding: 0.68rem 1rem;
+  font-size: 0.86rem;
+}
+
+/* Red-border Cancel Booking button (upcoming only) */
+.btn-cancel-outline {
+  border: 1.5px solid #dc2626;
+  color: #dc2626;
+  background-color: #ffffff;
+}
+
+.btn-cancel-outline:hover {
+  background-color: #fef2f2;
+  color: #991b1b;
+}
+
+/* ---------- Empty Tab State ---------- */
+.bookings-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background-color: var(--bg-white, #ffffff);
+  border: 1.5px dashed var(--blue-border, #c9daec);
+  border-radius: var(--radius-lg, 18px);
+}
+
+.bookings-empty-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--text-primary, #0f2c59);
+  margin-bottom: 0.4rem;
+}
+
+.bookings-empty-desc {
+  font-size: 0.94rem;
+  color: var(--text-muted, #5f748e);
+  margin-bottom: 1.35rem;
+}
+
+/* ---------- Popups (View Details & Cancel Confirmation) ---------- */
+.bk-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background-color: rgba(9, 29, 61, 0.58);
+  backdrop-filter: blur(4px);
+}
+
+.bk-modal-backdrop.is-open {
+  display: flex;
+}
+
+.bk-modal-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  background-color: var(--bg-white, #ffffff);
+  border: 1.5px solid var(--blue-border, #c9daec);
+  border-radius: var(--radius-lg, 18px);
+  padding: 1.9rem 1.75rem;
+  box-shadow: var(--shadow-card, 0 20px 44px -16px rgba(15, 44, 89, 0.16));
+}
+
+.bk-modal-dialog--sm {
+  max-width: 420px;
+}
+
+.bk-modal-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.95rem;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill, 999px);
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--text-primary, #0f2c59);
+  background-color: var(--bg-sky-soft, #eaf1fa);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bk-modal-close:hover {
+  background-color: var(--blue-border, #c9daec);
+}
+
+.bk-modal-eyebrow {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--blue-accent, #1d5bb8);
+  margin-bottom: 0.25rem;
+}
+
+.bk-modal-eyebrow--danger {
+  color: #dc2626;
+}
+
+.bk-modal-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary, #0f2c59);
+  margin-bottom: 0.65rem;
+}
+
+.bk-modal-desc {
+  font-size: 0.93rem;
+  color: var(--text-body, #2e435c);
+  margin-bottom: 1.4rem;
+}
+
+.details-body {
+  display: grid;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.1rem;
+  background-color: var(--bg-ice, #f4f8fd);
+  border: 1px solid var(--blue-border, #c9daec);
+  border-radius: var(--radius-md, 12px);
+}
+
+.details-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--blue-border, #c9daec);
+}
+
+.details-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.details-key {
+  color: var(--text-muted, #5f748e);
+  font-weight: 600;
+}
+
+.details-val {
+  color: var(--text-primary, #0f2c59);
+  font-weight: 700;
+  text-align: right;
+}
+
+.bk-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn-keep {
+  border: 1.5px solid var(--blue-border-strong, #0f2c59);
+  color: var(--text-primary, #0f2c59);
+  background-color: #ffffff;
+}
+
+.btn-keep:hover {
+  background-color: var(--bg-sky-soft, #eaf1fa);
+}
+
+.btn-cancel-confirm {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.btn-cancel-confirm:hover {
+  background-color: #b91c1c;
+}
+
+/* ---------- Mobile: Single Column Cards ---------- */
+@media (max-width: 768px) {
+  .bookings-main {
+    padding-block: 1.75rem 2.5rem;
+  }
+
+  .bookings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bookings-tabs {
+    gap: 0.5rem;
+  }
+
+  .booking-tab-btn {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 0.58rem 0.9rem;
+    font-size: 0.84rem;
+  }
+}

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile — Book Inn</title>
+    <meta
+      name="description"
+      content="Manage your Book Inn member profile, contact details, and stay preferences."
+    />
+
+    <!-- Google Fonts matching index.html -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Shared theme CSS first, then page CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/profile.css" />
+  </head>
+  <body>
+    <!-- Top Header (copied from index.html) -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="Book Inn Home">
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="33" height="33" rx="8" stroke="#0F2C59" stroke-width="1.8" />
+            <path d="M10 26V14C10 9.58 13.58 6 18 6C22.42 6 26 9.58 26 14V26" stroke="#1D5BB8" stroke-width="1.8" />
+            <line x1="8" y1="26" x2="28" y2="26" stroke="#0F2C59" stroke-width="1.8" />
+          </svg>
+          <span class="brand-name">Book Inn</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="offers.html" class="nav-link">Offers</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="mobile-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer">
+        <nav class="nav-links" aria-label="Mobile">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="offers.html" class="nav-link">Offers</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Profile Content -->
+    <main class="profile-main">
+      <section class="profile-section" aria-labelledby="profile-heading">
+        <div class="container">
+          <!-- Page Title -->
+          <div class="profile-page-header">
+            <div>
+              <p class="profile-eyebrow">Member Account</p>
+              <h1 id="profile-heading" class="profile-page-title">My Profile</h1>
+            </div>
+            <a href="my-bookings.html" class="btn profile-bookings-link">View My Bookings</a>
+          </div>
+
+          <!-- Two-Column Layout: Avatar Card (Left) + Form Card (Right) -->
+          <div class="profile-layout">
+            <!-- Left Sidebar Card -->
+            <aside class="profile-sidebar-card" aria-label="Member summary">
+              <div class="avatar-circle">
+                <img
+                  id="profile-avatar-img"
+                  src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='60' fill='%23eaf1fa'/%3E%3Ccircle cx='60' cy='46' r='22' fill='%231d5bb8'/%3E%3Cpath d='M24 104c4-20 18-30 36-30s32 10 36 30' fill='%230f2c59'/%3E%3C/svg%3E"
+                  alt="Book Inn member profile avatar"
+                />
+              </div>
+
+              <h2 id="profile-display-name" class="profile-member-name">Guest Member</h2>
+              <p id="profile-display-email" class="profile-member-email"></p>
+
+              <div class="stays-pill">
+                <span id="profile-total-stays">Total stays: 0</span>
+              </div>
+
+              <button type="button" id="logout-btn" class="btn btn-logout">
+                Log Out
+              </button>
+            </aside>
+
+            <!-- Right Form Card -->
+            <div class="profile-form-card">
+              <form id="profile-form" class="profile-form" novalidate>
+                <!-- Group 1: Personal Details -->
+                <fieldset class="profile-group">
+                  <legend class="profile-group-title">Personal Details</legend>
+
+                  <div class="profile-fields-grid">
+                    <div class="profile-field">
+                      <label for="profile-name" class="profile-label">Full Name</label>
+                      <input
+                        type="text"
+                        id="profile-name"
+                        name="fullName"
+                        class="profile-input"
+                        placeholder="Ayesha Khan"
+                        autocomplete="name"
+                        aria-describedby="profile-name-error"
+                        required
+                      />
+                      <p id="profile-name-error" class="field-error" role="alert"></p>
+                    </div>
+
+                    <div class="profile-field">
+                      <label for="profile-phone" class="profile-label">Phone</label>
+                      <input
+                        type="tel"
+                        id="profile-phone"
+                        name="phone"
+                        class="profile-input"
+                        placeholder="0300-1234567"
+                        autocomplete="tel"
+                        aria-describedby="profile-phone-error"
+                        required
+                      />
+                      <p id="profile-phone-error" class="field-error" role="alert"></p>
+                    </div>
+
+                    <div class="profile-field">
+                      <label for="profile-email" class="profile-label">Email</label>
+                      <input
+                        type="email"
+                        id="profile-email"
+                        name="email"
+                        class="profile-input"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        aria-describedby="profile-email-error"
+                        required
+                      />
+                      <p id="profile-email-error" class="field-error" role="alert"></p>
+                    </div>
+
+                    <div class="profile-field">
+                      <label for="profile-cnic" class="profile-label">CNIC</label>
+                      <input
+                        type="text"
+                        id="profile-cnic"
+                        name="cnic"
+                        class="profile-input"
+                        placeholder="35202-1234567-1"
+                        aria-describedby="profile-cnic-error"
+                        required
+                      />
+                      <p id="profile-cnic-error" class="field-error" role="alert"></p>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <!-- Group 2: Preferences -->
+                <fieldset class="profile-group">
+                  <legend class="profile-group-title">Preferences</legend>
+
+                  <div class="profile-fields-grid">
+                    <div class="profile-field">
+                      <label for="pref-room-type" class="profile-label">Room Type</label>
+                      <select id="pref-room-type" name="roomType" class="profile-input">
+                        <option value="Standard">Standard</option>
+                        <option value="Deluxe">Deluxe</option>
+                        <option value="Suite">Suite</option>
+                      </select>
+                    </div>
+
+                    <div class="profile-field">
+                      <label for="pref-bed" class="profile-label">Bed Preference</label>
+                      <select id="pref-bed" name="bedPreference" class="profile-input">
+                        <option value="Single">Single</option>
+                        <option value="Double">Double</option>
+                        <option value="King">King</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="profile-checkbox-row">
+                    <label for="pref-nonsmoking" class="checkbox-label">
+                      <input type="checkbox" id="pref-nonsmoking" class="profile-checkbox" />
+                      <span>Non-Smoking</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <!-- Green Status Message -->
+                <div id="profile-status" class="profile-status" role="status" aria-live="polite"></div>
+
+                <div class="profile-submit-row">
+                  <button type="submit" class="btn btn--primary">Save Changes</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (copied from index.html) -->
+    <footer class="site-footer">
+      <div class="container footer-bar">
+        <a href="index.html" class="footer-brand">Book Inn</a>
+
+        <nav class="footer-links-inline" aria-label="Footer">
+          <a href="contact.html">About us</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="contact.html">Contact</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="contact.html#faqs">FAQs</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Log Out Confirmation Popup -->
+    <div
+      id="logout-modal"
+      class="pf-modal-backdrop"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="logout-modal-title"
+    >
+      <div class="pf-modal-dialog">
+        <button
+          type="button"
+          id="logout-modal-close"
+          class="pf-modal-close"
+          aria-label="Close log out confirmation popup"
+        >
+          &times;
+        </button>
+
+        <p class="pf-modal-eyebrow">Session</p>
+        <h2 id="logout-modal-title" class="pf-modal-title">Log out of Book Inn?</h2>
+        <p class="pf-modal-desc">
+          You will be signed out of your account on this browser and returned to the login page.
+        </p>
+
+        <div class="pf-modal-actions">
+          <button type="button" id="logout-cancel-btn" class="btn btn-stay">Cancel</button>
+          <button type="button" id="logout-confirm-btn" class="btn btn-logout-confirm">
+            Yes, Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="app-toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Shared mobile menu script first, then page logic -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/profile.js"></script>
+  </body>
+</html>

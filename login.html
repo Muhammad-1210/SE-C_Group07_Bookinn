@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In &amp; Create Account — Book Inn</title>
+    <meta
+      name="description"
+      content="Sign in or create your Book Inn account to manage luxury hotel bookings across Pakistan."
+    />
+
+    <!-- Google Fonts matching index.html -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Shared theme CSS first, then page CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/login.css" />
+  </head>
+  <body>
+    <!-- Top Header (copied from index.html) -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="Book Inn Home">
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="33" height="33" rx="8" stroke="#0F2C59" stroke-width="1.8" />
+            <path d="M10 26V14C10 9.58 13.58 6 18 6C22.42 6 26 9.58 26 14V26" stroke="#1D5BB8" stroke-width="1.8" />
+            <line x1="8" y1="26" x2="28" y2="26" stroke="#0F2C59" stroke-width="1.8" />
+          </svg>
+          <span class="brand-name">Book Inn</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="offers.html" class="nav-link">Offers</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="mobile-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer">
+        <nav class="nav-links" aria-label="Mobile">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="offers.html" class="nav-link">Offers</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Centered Login & Sign Up Card -->
+    <main class="auth-main">
+      <section class="auth-section" aria-label="Account authentication">
+        <div class="auth-card">
+          <!-- Tab Switcher: Sign In / Create Account -->
+          <div class="auth-tabs" role="tablist" aria-label="Authentication options">
+            <button
+              type="button"
+              id="tab-signin"
+              class="auth-tab is-active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-signin"
+              tabindex="0"
+            >
+              Sign In
+            </button>
+            <button
+              type="button"
+              id="tab-signup"
+              class="auth-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-signup"
+              tabindex="-1"
+            >
+              Create Account
+            </button>
+          </div>
+
+          <!-- Panel 1: Sign In Form -->
+          <div
+            id="panel-signin"
+            class="auth-panel is-active"
+            role="tabpanel"
+            aria-labelledby="tab-signin"
+          >
+            <div class="auth-panel-head">
+              <h1 class="auth-title">Welcome Back</h1>
+              <p class="auth-subtitle">Sign in to view your bookings and saved stays.</p>
+            </div>
+
+            <form id="signin-form" class="auth-form" novalidate>
+              <!-- Email Field -->
+              <div class="auth-field">
+                <label for="signin-email" class="auth-label">Email Address</label>
+                <input
+                  type="email"
+                  id="signin-email"
+                  name="email"
+                  class="auth-input"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  aria-describedby="signin-email-error"
+                  required
+                />
+                <p id="signin-email-error" class="field-error" role="alert"></p>
+              </div>
+
+              <!-- Password Field with Show/Hide Button -->
+              <div class="auth-field">
+                <label for="signin-password" class="auth-label">Password</label>
+                <div class="password-wrap">
+                  <input
+                    type="password"
+                    id="signin-password"
+                    name="password"
+                    class="auth-input auth-input--password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    aria-describedby="signin-password-error"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="toggle-password-btn"
+                    data-target="signin-password"
+                    aria-label="Show password"
+                    aria-pressed="false"
+                  >
+                    Show
+                  </button>
+                </div>
+                <p id="signin-password-error" class="field-error" role="alert"></p>
+              </div>
+
+              <!-- Remember Me + Forgot Password Row -->
+              <div class="auth-row">
+                <label for="remember-me" class="checkbox-label">
+                  <input type="checkbox" id="remember-me" class="auth-checkbox" checked />
+                  <span>Remember me</span>
+                </label>
+
+                <button type="button" id="forgot-password-trigger" class="auth-text-link">
+                  Forgot Password?
+                </button>
+              </div>
+
+              <!-- Status / Error / Loading Banner -->
+              <div id="signin-status" class="auth-status" role="status" aria-live="polite"></div>
+
+              <button type="submit" id="signin-submit-btn" class="btn btn--primary auth-submit-btn">
+                Sign In
+              </button>
+
+              <p class="auth-switch-note">
+                Don't have an account?
+                <button type="button" id="go-to-signup" class="auth-text-link">Sign up</button>
+              </p>
+            </form>
+          </div>
+
+          <!-- Panel 2: Create Account Form -->
+          <div
+            id="panel-signup"
+            class="auth-panel"
+            role="tabpanel"
+            aria-labelledby="tab-signup"
+            hidden
+          >
+            <div class="auth-panel-head">
+              <h1 class="auth-title">Create Your Account</h1>
+              <p class="auth-subtitle">Join Book Inn for faster reservations and exclusive deals.</p>
+            </div>
+
+            <form id="signup-form" class="auth-form" novalidate>
+              <!-- Full Name Field -->
+              <div class="auth-field">
+                <label for="signup-name" class="auth-label">Full Name</label>
+                <input
+                  type="text"
+                  id="signup-name"
+                  name="fullName"
+                  class="auth-input"
+                  placeholder="Ayesha Khan"
+                  autocomplete="name"
+                  aria-describedby="signup-name-error"
+                  required
+                />
+                <p id="signup-name-error" class="field-error" role="alert"></p>
+              </div>
+
+              <!-- Email Field -->
+              <div class="auth-field">
+                <label for="signup-email" class="auth-label">Email Address</label>
+                <input
+                  type="email"
+                  id="signup-email"
+                  name="email"
+                  class="auth-input"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  aria-describedby="signup-email-error"
+                  required
+                />
+                <p id="signup-email-error" class="field-error" role="alert"></p>
+              </div>
+
+              <!-- Password Field + Strength Meter -->
+              <div class="auth-field">
+                <label for="signup-password" class="auth-label">Password</label>
+                <div class="password-wrap">
+                  <input
+                    type="password"
+                    id="signup-password"
+                    name="password"
+                    class="auth-input auth-input--password"
+                    placeholder="At least 8 characters"
+                    autocomplete="new-password"
+                    aria-describedby="signup-password-error strength-text"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="toggle-password-btn"
+                    data-target="signup-password"
+                    aria-label="Show password"
+                    aria-pressed="false"
+                  >
+                    Show
+                  </button>
+                </div>
+
+                <!-- Password Strength Bar: Weak / Medium / Strong -->
+                <div class="strength-meter" aria-live="polite">
+                  <div class="strength-track" aria-hidden="true">
+                    <div id="strength-fill" class="strength-fill"></div>
+                  </div>
+                  <span id="strength-text" class="strength-text">Password strength: —</span>
+                </div>
+
+                <p id="signup-password-error" class="field-error" role="alert"></p>
+              </div>
+
+              <!-- Confirm Password Field -->
+              <div class="auth-field">
+                <label for="signup-confirm" class="auth-label">Confirm Password</label>
+                <div class="password-wrap">
+                  <input
+                    type="password"
+                    id="signup-confirm"
+                    name="confirmPassword"
+                    class="auth-input auth-input--password"
+                    placeholder="Re-enter your password"
+                    autocomplete="new-password"
+                    aria-describedby="signup-confirm-error"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="toggle-password-btn"
+                    data-target="signup-confirm"
+                    aria-label="Show password"
+                    aria-pressed="false"
+                  >
+                    Show
+                  </button>
+                </div>
+                <p id="signup-confirm-error" class="field-error" role="alert"></p>
+              </div>
+
+              <div id="signup-status" class="auth-status" role="status" aria-live="polite"></div>
+
+              <button type="submit" id="signup-submit-btn" class="btn btn--primary auth-submit-btn">
+                Create Account
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (copied from index.html) -->
+    <footer class="site-footer">
+      <div class="container footer-bar">
+        <a href="index.html" class="footer-brand">Book Inn</a>
+
+        <nav class="footer-links-inline" aria-label="Footer">
+          <a href="contact.html">About us</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="contact.html">Contact</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="contact.html#faqs">FAQs</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Forgot Password Popup Modal -->
+    <div
+      id="forgot-modal"
+      class="auth-modal-backdrop"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="forgot-modal-title"
+    >
+      <div class="auth-modal-dialog">
+        <button
+          type="button"
+          id="forgot-modal-close"
+          class="auth-modal-close"
+          aria-label="Close password reset popup"
+        >
+          &times;
+        </button>
+
+        <p class="auth-modal-eyebrow">Account Recovery</p>
+        <h2 id="forgot-modal-title" class="auth-modal-title">Reset Your Password</h2>
+        <p class="auth-modal-desc">
+          Enter the email address linked to your Book Inn account and we will send reset instructions.
+        </p>
+
+        <form id="forgot-form" class="auth-form" novalidate>
+          <div class="auth-field">
+            <label for="forgot-email" class="auth-label">Email Address</label>
+            <input
+              type="email"
+              id="forgot-email"
+              class="auth-input"
+              placeholder="you@example.com"
+              aria-describedby="forgot-email-error"
+              required
+            />
+            <p id="forgot-email-error" class="field-error" role="alert"></p>
+          </div>
+
+          <div id="forgot-status" class="auth-status" role="status" aria-live="polite"></div>
+
+          <button type="submit" class="btn btn--primary auth-submit-btn">
+            Send Reset Link
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="app-toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Shared mobile menu script first, then page logic -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/login.js"></script>
+  </body>
+</html>

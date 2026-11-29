@@ -20,6 +20,58 @@ document.addEventListener("DOMContentLoaded", () => {
   const resultsList = document.getElementById("hotel-results-list");
   const resultsMeta = document.getElementById("results-meta");
 
+  function toISODateLocal(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  }
+
+  function addDays(isoDate, days) {
+    const [year, month, day] = isoDate.split("-").map(Number);
+    const utcDate = new Date(Date.UTC(year, month - 1, day + days));
+    return utcDate.toISOString().slice(0, 10);
+  }
+
+  function getStayNights() {
+    if (!checkinInput.value || !checkoutInput.value) return 0;
+    const [inY, inM, inD] = checkinInput.value.split("-").map(Number);
+    const [outY, outM, outD] = checkoutInput.value.split("-").map(Number);
+    const inMs = Date.UTC(inY, inM - 1, inD);
+    const outMs = Date.UTC(outY, outM - 1, outD);
+    const diffDays = Math.round((outMs - inMs) / 86400000);
+    return diffDays > 0 ? diffDays : 0;
+  }
+
+  function syncDateConstraints() {
+    const today = toISODateLocal(new Date());
+    checkinInput.min = today;
+    checkoutInput.min = checkinInput.value ? addDays(checkinInput.value, 1) : addDays(today, 1);
+    return today;
+  }
+
+  function validateDates() {
+    const today = syncDateConstraints();
+    if (checkinInput.value && checkinInput.value < today) {
+      checkinInput.value = "";
+      syncDateConstraints();
+      window.BookInnUI.showToast("Check-in date cannot be in the past");
+      return false;
+    }
+    if (checkoutInput.value && checkoutInput.value < checkoutInput.min) {
+      checkoutInput.value = "";
+      window.BookInnUI.showToast(
+        checkinInput.value
+          ? "Check-out date must be after check-in date"
+          : "Check-out date must be from tomorrow onwards"
+      );
+      return false;
+    }
+    return true;
+  }
+
+  syncDateConstraints();
+
   // Pre-fill destination from ?destination=... query param (e.g. from Destinations page)
   const params = new URLSearchParams(window.location.search);
   const initialDestination = params.get("destination");
@@ -68,9 +120,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const filtered = getFilteredHotels();
     const destination = destinationSelect.value;
     const guests = guestsSelect.value;
+    const nights = getStayNights();
 
     const placeLabel = destination === "All" ? "all destinations" : destination;
-    resultsMeta.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "hotel" : "hotels"} in ${placeLabel} · ${guests} ${Number(guests) === 1 ? "Guest" : "Guests"}`;
+    const stayLabel = nights > 0 ? ` · ${nights} ${nights === 1 ? "night" : "nights"}` : "";
+    resultsMeta.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "hotel" : "hotels"} in ${placeLabel} · ${guests} ${Number(guests) === 1 ? "Guest" : "Guests"}${stayLabel}`;
 
     if (filtered.length === 0) {
       resultsList.innerHTML = `
@@ -115,6 +169,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div class="hotel-price">
                   <span class="price-amount">${window.BookInnUI.formatPKR(hotel.price)}</span>
                   <span class="price-unit">/ night</span>
+                  ${
+                    nights > 0
+                      ? `<span class="stay-total-note">${window.BookInnUI.formatStayTotal(hotel.price, nights)}</span>`
+                      : ""
+                  }
                 </div>
                 <div class="card-actions">
                   <button
@@ -156,10 +215,20 @@ document.addEventListener("DOMContentLoaded", () => {
   // Event Listeners
   searchForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (checkinInput.value && checkoutInput.value && checkoutInput.value < checkinInput.value) {
-      window.BookInnUI.showToast("Check-out date must be after check-in date");
+    if (!validateDates()) {
+      renderHotels();
       return;
     }
+    renderHotels();
+  });
+
+  checkinInput.addEventListener("change", () => {
+    validateDates();
+    renderHotels();
+  });
+
+  checkoutInput.addEventListener("change", () => {
+    validateDates();
     renderHotels();
   });
 
@@ -189,7 +258,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (action === "toggle-save") {
       window.BookInnUI.toggleHotel(hotelId);
     } else if (action === "view-details") {
-      window.BookInnUI.openHotelModal(hotelId);
+      window.BookInnUI.openHotelModal(hotelId, { nights: getStayNights() });
     }
   });
 

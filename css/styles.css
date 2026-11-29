@@ -463,9 +463,16 @@ button, input, select { font-family: inherit; }
   border-top: 1px solid var(--border-light);
   flex-wrap: wrap;
 }
-.hotel-price { display: flex; align-items: baseline; gap: 5px; }
+.hotel-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 5px; }
 .price-amount { font-size: 1.22rem; font-weight: 700; color: var(--bg-blue); }
 .price-unit   { font-size: 0.82rem; color: var(--text-secondary); }
+.stay-total-note {
+  flex-basis: 100%;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 2px;
+}
 .card-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
 /* ── Destinations Grid ───────────────────────────────────────────────── */

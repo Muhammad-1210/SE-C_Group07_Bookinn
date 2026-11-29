@@ -10,6 +10,13 @@ window.BookInnUI = (() => {
     return "PKR " + Number(amount).toLocaleString("en-PK");
   }
 
+  function formatStayTotal(pricePerNight, nights) {
+    const validNights = Number(nights) || 0;
+    if (validNights <= 0) return "";
+    const unit = validNights === 1 ? "night" : "nights";
+    return `${formatPKR(pricePerNight * validNights)} total (${validNights} ${unit})`;
+  }
+
   function getWishlistIds() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw === null) {
@@ -102,7 +109,7 @@ window.BookInnUI = (() => {
       : "&#9825; Save Hotel";
   }
 
-  function openHotelModal(hotelId) {
+  function openHotelModal(hotelId, options = {}) {
     const hotel = window.BOOKINN_DATA.hotels.find((h) => h.id === hotelId);
     const backdrop = document.getElementById("hotel-modal");
     if (!hotel || !backdrop) return;
@@ -116,6 +123,21 @@ window.BookInnUI = (() => {
     document.getElementById("modal-hotel-rating").textContent = `★ ${hotel.rating.toFixed(1)}`;
     document.getElementById("modal-hotel-desc").textContent = hotel.description;
     document.getElementById("modal-hotel-price").textContent = formatPKR(hotel.price);
+
+    const modalPriceWrap = backdrop.querySelector(".modal-footer .hotel-price");
+    const existingStayNote = document.getElementById("modal-stay-total");
+    if (existingStayNote) {
+      existingStayNote.remove();
+    }
+    const nights = Number(options && options.nights) || 0;
+    const stayText = formatStayTotal(hotel.price, nights);
+    if (modalPriceWrap && stayText) {
+      const stayNote = document.createElement("span");
+      stayNote.id = "modal-stay-total";
+      stayNote.className = "stay-total-note";
+      stayNote.textContent = stayText;
+      modalPriceWrap.appendChild(stayNote);
+    }
 
     const amenitiesEl = document.getElementById("modal-hotel-amenities");
     amenitiesEl.innerHTML = hotel.amenities
@@ -165,6 +187,7 @@ window.BookInnUI = (() => {
 
   return {
     formatPKR,
+    formatStayTotal,
     getWishlistIds,
     isSaved,
     toggleHotel,

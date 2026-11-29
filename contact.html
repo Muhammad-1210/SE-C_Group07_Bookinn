@@ -3,8 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Contact & FAQs — Book Inn</title>
-    <meta name="description" content="Get in touch with Book Inn — phone, email, or message. Find answers to our most common questions." />
+    <title>Contact, About &amp; FAQs — Book Inn</title>
+    <meta
+      name="description"
+      content="Get in touch with Book Inn 24/7 concierge, learn about our platform, track submitted support inquiries, and browse FAQs."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,64 +17,120 @@
     <link rel="stylesheet" href="assets/css/styles.css" />
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <!-- Header -->
     <header class="site-header">
       <div class="container header-inner">
         <a href="index.html" class="brand" aria-label="Book Inn Home">
           <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <rect x="1.5" y="1.5" width="33" height="33" rx="8" stroke="#0F2C59" stroke-width="1.8"/>
-            <path d="M10 26V14C10 9.58 13.58 6 18 6C22.42 6 26 9.58 26 14V26" stroke="#1D5BB8" stroke-width="1.8"/>
-            <line x1="8" y1="26" x2="28" y2="26" stroke="#0F2C59" stroke-width="1.8"/>
+            <rect x="1.5" y="1.5" width="33" height="33" rx="8" stroke="#0F2C59" stroke-width="1.8" />
+            <path d="M10 26V14C10 9.58 13.58 6 18 6C22.42 6 26 9.58 26 14V26" stroke="#1D5BB8" stroke-width="1.8" />
+            <line x1="8" y1="26" x2="28" y2="26" stroke="#0F2C59" stroke-width="1.8" />
           </svg>
           <span class="brand-name">Book Inn</span>
         </a>
+
         <nav class="nav-links" aria-label="Primary">
           <a href="index.html" class="nav-link">Home</a>
+          <a href="Pages/room-selection.html" class="nav-link">Rooms</a>
           <a href="offers.html" class="nav-link">Offers</a>
-          <a href="contact.html" class="nav-link is-active">Contact</a>
+          <a href="Pages/guest-reviews.html" class="nav-link">Reviews</a>
+          <a href="my-bookings.html" class="nav-link">My Bookings</a>
+          <a href="contact.html" class="nav-link is-active" aria-current="page">Contact</a>
         </nav>
-        <button type="button" id="mobile-menu-toggle" class="mobile-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="4" y1="7" x2="20" y2="7"/>
-            <line x1="4" y1="12" x2="20" y2="12"/>
-            <line x1="4" y1="17" x2="20" y2="17"/>
+
+        <a href="login.html" id="nav-account-pill" class="nav-account-pill">Sign In</a>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="mobile-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
           </svg>
         </button>
       </div>
+
       <div id="mobile-drawer" class="mobile-drawer">
         <nav class="nav-links" aria-label="Mobile">
           <a href="index.html" class="nav-link">Home</a>
+          <a href="Pages/room-selection.html" class="nav-link">Rooms</a>
           <a href="offers.html" class="nav-link">Offers</a>
-          <a href="contact.html" class="nav-link is-active">Contact</a>
+          <a href="Pages/guest-reviews.html" class="nav-link">Reviews</a>
+          <a href="my-bookings.html" class="nav-link">My Bookings</a>
+          <a href="contact.html" class="nav-link is-active" aria-current="page">Contact</a>
+          <a href="login.html" id="mobile-account-link" class="nav-link">Sign In</a>
         </nav>
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <!-- Banner -->
       <section class="contact-banner">
         <div class="container contact-banner-inner">
           <h1>Get in Touch</h1>
-          <p>Our concierge team is here around the clock — reach us by phone, email, or drop us a message below.</p>
+          <p>Our Islamabad hospitality concierge team is here 24/7 — reach us by phone, email, or submit an inquiry ticket below.</p>
         </div>
       </section>
 
-      <!-- Contact Us + Form -->
-      <section id="contact-section">
-        <div class="container contact-layout">
+      <!-- About Book Inn Section (Target for "About us" links across the site) -->
+      <section class="about-section" id="about" aria-labelledby="about-heading">
+        <div class="container about-grid">
+          <div>
+            <p class="section-eyebrow">About Book Inn</p>
+            <h2 id="about-heading" class="section-heading">Curated Stays Across Pakistan</h2>
+            <p class="section-lead">
+              Book Inn connects travelers with verified luxury and boutique hotels across Islamabad, Murree, Hunza Valley, Skardu, and Lahore. Built around transparent PKR pricing, instant booking confirmation, and dedicated local support, we make every getaway effortless.
+            </p>
+          </div>
 
+          <div class="about-stats">
+            <div class="about-stat-card">
+              <strong>24 / 7</strong>
+              <span>Concierge availability</span>
+            </div>
+            <div class="about-stat-card">
+              <strong>&lt; 2 hrs</strong>
+              <span>Average inquiry reply</span>
+            </div>
+            <div class="about-stat-card">
+              <strong>Free 24h</strong>
+              <span>Flexible cancellation</span>
+            </div>
+            <div class="about-stat-card">
+              <strong>100%</strong>
+              <span>Verified properties</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Details + Message Form -->
+      <section id="contact-section" aria-label="Contact details and message form">
+        <div class="container contact-layout">
           <!-- Left: Contact Details -->
           <aside class="contact-info-panel">
             <h2>Contact Us</h2>
 
             <img
-              src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&q=75&fit=crop"
-              alt="Book Inn concierge desk"
+              src="assets/images/luxury-hotel-exterior.jpg"
+              alt="Book Inn partner luxury hotel exterior — premium hospitality property"
               class="contact-info-img"
             />
 
             <div class="info-item">
-              <div class="info-icon">📞</div>
+              <div class="info-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </div>
               <div>
                 <div class="info-label">Phone</div>
                 <div class="info-value">+92 300 1234513</div>
@@ -79,7 +138,12 @@
             </div>
 
             <div class="info-item">
-              <div class="info-icon">✉️</div>
+              <div class="info-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </div>
               <div>
                 <div class="info-label">Email</div>
                 <div class="info-value">support@bookinn.com</div>
@@ -87,139 +151,163 @@
             </div>
 
             <div class="info-item">
-              <div class="info-icon">📍</div>
+              <div class="info-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
               <div>
-                <div class="info-label">Address</div>
+                <div class="info-label">Head Office</div>
                 <div class="info-value">123 Travel Street, F-7, Islamabad, Pakistan</div>
               </div>
             </div>
 
             <div class="info-item">
-              <div class="info-icon">🕐</div>
-              <div>
-                <div class="info-label">Hours</div>
-                <div class="info-value">24 / 7 — We're always here for you</div>
+              <div class="info-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
               </div>
+              <div>
+                <div class="info-label">Concierge Hours</div>
+                <div class="info-value">24 / 7 &mdash; Always open for travelers</div>
+              </div>
+            </div>
+
+            <div class="sla-pill">
+              <span class="sla-dot" aria-hidden="true"></span>
+              <span>Support Online &bull; Typical reply in 30&ndash;120 mins</span>
             </div>
           </aside>
 
-          <!-- Right: Message Form -->
+          <!-- Right: Message Form + Recent Inquiries -->
           <div class="message-form-card">
-            <h2>Send us a Message</h2>
-            <p>Fill in the form and we'll get back to you within 2 hours.</p>
+            <h2>Send Us a Message</h2>
+            <p>Have a question about an upcoming reservation, group booking, or promo code? Send us a ticket below.</p>
 
             <form id="contact-form" novalidate>
               <div class="form-row">
                 <div class="form-group">
-                  <label for="contact-name" class="form-label">Name</label>
-                  <input type="text" id="contact-name" class="form-input" placeholder="Your full name" required />
+                  <label for="contact-name" class="form-label">Full Name *</label>
+                  <input
+                    type="text"
+                    id="contact-name"
+                    class="form-input"
+                    placeholder="Ayesha Khan"
+                    aria-describedby="contact-name-error"
+                    required
+                  />
+                  <span id="contact-name-error" class="field-error" role="alert"></span>
                 </div>
+
                 <div class="form-group">
-                  <label for="contact-email" class="form-label">Email Address</label>
-                  <input type="email" id="contact-email" class="form-input" placeholder="you@example.com" required />
+                  <label for="contact-email" class="form-label">Email Address *</label>
+                  <input
+                    type="email"
+                    id="contact-email"
+                    class="form-input"
+                    placeholder="you@example.com"
+                    aria-describedby="contact-email-error"
+                    required
+                  />
+                  <span id="contact-email-error" class="field-error" role="alert"></span>
                 </div>
               </div>
 
-              <div class="form-group">
-                <label for="contact-phone" class="form-label">Phone (optional)</label>
-                <input type="tel" id="contact-phone" class="form-input" placeholder="+92 300 0000000" />
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-phone" class="form-label">Phone (Optional)</label>
+                  <input
+                    type="tel"
+                    id="contact-phone"
+                    class="form-input"
+                    placeholder="0300-1234567"
+                    aria-describedby="contact-phone-error"
+                  />
+                  <span id="contact-phone-error" class="field-error" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-ref" class="form-label">Booking Ref (Optional)</label>
+                  <input
+                    type="text"
+                    id="contact-ref"
+                    class="form-input"
+                    placeholder="e.g. BK-10421"
+                  />
+                </div>
               </div>
 
               <div class="form-group">
                 <label for="contact-subject" class="form-label">Subject</label>
                 <select id="contact-subject" class="form-input">
                   <option value="Booking Inquiry">Booking Inquiry</option>
-                  <option value="Cancellation / Refund">Cancellation / Refund</option>
-                  <option value="Group Booking">Group Booking</option>
+                  <option value="Cancellation / Refund">Cancellation / Refund (Priority)</option>
+                  <option value="Group Booking">Group Booking (10+ Guests)</option>
+                  <option value="Payment & Promo Codes">Payment &amp; Promo Codes</option>
                   <option value="Feedback">Feedback</option>
                   <option value="Other">Other</option>
                 </select>
               </div>
 
               <div class="form-group">
-                <label for="contact-message" class="form-label">Your Message</label>
-                <textarea id="contact-message" class="form-input" placeholder="Tell us how we can help you…" required></textarea>
+                <div class="form-label-row">
+                  <label for="contact-message" class="form-label">Your Message *</label>
+                  <span id="message-char-count" class="char-counter">0 / 600</span>
+                </div>
+                <textarea
+                  id="contact-message"
+                  class="form-input"
+                  maxlength="600"
+                  placeholder="Tell us how we can help you (minimum 15 characters)..."
+                  aria-describedby="contact-message-error"
+                  required
+                ></textarea>
+                <span id="contact-message-error" class="field-error" role="alert"></span>
               </div>
 
-              <button type="submit" class="form-submit">Send Message →</button>
+              <button type="submit" class="form-submit">Send Message &rarr;</button>
               <div id="form-success" class="form-success" role="status" aria-live="polite"></div>
             </form>
-          </div>
 
+            <!-- Saved Inquiries History (Persisted in localStorage) -->
+            <div id="inquiry-history-box" class="inquiry-history-box hidden">
+              <div class="inquiry-history-head">
+                <h3>Your Recent Inquiries</h3>
+                <button type="button" id="clear-inquiries-btn" class="btn btn--ghost btn--sm">Clear History</button>
+              </div>
+              <div id="inquiry-list" class="inquiry-list"></div>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- FAQ Section -->
-      <section class="faq-section" id="faqs">
+      <section class="faq-section" id="faqs" aria-labelledby="faq-heading">
         <div class="container">
           <div class="faq-section-header">
-            <p class="section-eyebrow">❓ FAQ</p>
-            <h2 class="section-heading">Frequently Asked Questions</h2>
+            <p class="section-eyebrow">Help Center</p>
+            <h2 id="faq-heading" class="section-heading">Frequently Asked Questions</h2>
           </div>
 
-          <div class="faq-list">
-
-            <div class="faq-item open">
-              <button class="faq-trigger" aria-expanded="true">
-                <span>How can I book a hotel?</span>
-                <span class="faq-icon" aria-hidden="true">+</span>
-              </button>
-              <div class="faq-answer">
-                Simply go to our Home page, enter your destination, check-in/check-out dates and number of guests, then hit <strong>Search</strong>. Select your preferred property and confirm — it takes under 2 minutes!
-              </div>
+          <div class="faq-toolbar">
+            <div class="filter-row" role="group" aria-label="Filter FAQs by topic">
+              <button type="button" class="filter-btn faq-cat-btn active" data-faq-cat="all">All</button>
+              <button type="button" class="filter-btn faq-cat-btn" data-faq-cat="bookings">Bookings</button>
+              <button type="button" class="filter-btn faq-cat-btn" data-faq-cat="payments">Payments</button>
+              <button type="button" class="filter-btn faq-cat-btn" data-faq-cat="policies">Policies</button>
             </div>
 
-            <div class="faq-item">
-              <button class="faq-trigger" aria-expanded="false">
-                <span>Can I cancel my reservation?</span>
-                <span class="faq-icon" aria-hidden="true">+</span>
-              </button>
-              <div class="faq-answer">
-                Yes. Most Book Inn hotels offer free cancellation up to 24 hours before your check-in date. You can cancel directly from your booking confirmation email or by contacting our support team.
-              </div>
+            <div class="offers-tools">
+              <label for="faq-search" class="sr-only">Search FAQs</label>
+              <input type="search" id="faq-search" class="tool-input" placeholder="Search questions..." />
+              <button type="button" id="faq-toggle-all" class="btn btn--outline btn--sm">Expand All</button>
             </div>
+          </div>
 
-            <div class="faq-item">
-              <button class="faq-trigger" aria-expanded="false">
-                <span>How can I receive my booking confirmation?</span>
-                <span class="faq-icon" aria-hidden="true">+</span>
-              </button>
-              <div class="faq-answer">
-                Your booking confirmation is sent instantly to the email address you provide during checkout. If you don't see it within 5 minutes, please check your spam folder or contact us at support@bookinn.com.
-              </div>
-            </div>
-
-            <div class="faq-item">
-              <button class="faq-trigger" aria-expanded="false">
-                <span>Do you offer group bookings?</span>
-                <span class="faq-icon" aria-hidden="true">+</span>
-              </button>
-              <div class="faq-answer">
-                Absolutely! For groups of 10 or more we offer special negotiated rates, dedicated account managers and flexible payment terms. Contact us at <strong>+92 300 1234513</strong> or fill in the form above and select <em>Group Booking</em> as your subject.
-              </div>
-            </div>
-
-            <div class="faq-item">
-              <button class="faq-trigger" aria-expanded="false">
-                <span>Are the prices on Book Inn the best available?</span>
-                <span class="faq-icon" aria-hidden="true">+</span>
-              </button>
-              <div class="faq-answer">
-                We guarantee the best prices on our platform. If you find the same room cheaper elsewhere within 24 hours of booking, we'll match it and offer an additional 5% discount.
-              </div>
-            </div>
-
-            <div class="faq-item">
-              <button class="faq-trigger" aria-expanded="false">
-                <span>What payment methods do you accept?</span>
-                <span class="faq-icon" aria-hidden="true">+</span>
-              </button>
-              <div class="faq-answer">
-                We accept all major credit/debit cards (Visa, Mastercard), JazzCash, Easypaisa, and bank transfers for corporate accounts.
-              </div>
-            </div>
-
-          </div><!-- /faq-list -->
+          <div id="faq-list" class="faq-list"></div>
         </div>
       </section>
     </main>
@@ -229,17 +317,20 @@
       <div class="container footer-bar">
         <a href="index.html" class="footer-brand">Book Inn</a>
         <nav class="footer-links-inline" aria-label="Footer">
-          <a href="about.html">About us</a>
+          <a href="contact.html#about">About us</a>
           <span class="footer-sep" aria-hidden="true">|</span>
           <a href="contact.html">Contact</a>
           <span class="footer-sep" aria-hidden="true">|</span>
           <a href="contact.html#faqs">FAQs</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="Pages/booking.html">Quick Book</a>
         </nav>
       </div>
     </footer>
 
     <div id="app-toast" class="toast" role="status" aria-live="polite"></div>
 
+    <script src="assets/js/main.js"></script>
     <script src="assets/js/contact.js"></script>
   </body>
 </html>

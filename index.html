@@ -6,7 +6,7 @@
     <title>Book Inn — Your Next Escape Starts Here</title>
     <meta
       name="description"
-      content="Book Inn — Find beautiful places to stay. A little more luxury, a little less cost."
+      content="Book Inn — Find curated luxury hotels across Pakistan. Search destinations, compare rooms, claim seasonal offers, and reserve in minutes."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,6 +17,8 @@
     <link rel="stylesheet" href="assets/css/styles.css" />
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <!-- Top Header -->
     <header class="site-header">
       <div class="container header-inner">
@@ -30,10 +32,15 @@
         </a>
 
         <nav class="nav-links" aria-label="Primary">
-          <a href="index.html" class="nav-link is-active">Home</a>
+          <a href="index.html" class="nav-link is-active" aria-current="page">Home</a>
+          <a href="Pages/room-selection.html" class="nav-link">Rooms</a>
           <a href="offers.html" class="nav-link">Offers</a>
+          <a href="Pages/guest-reviews.html" class="nav-link">Reviews</a>
+          <a href="my-bookings.html" class="nav-link">My Bookings</a>
           <a href="contact.html" class="nav-link">Contact</a>
         </nav>
+
+        <a href="login.html" id="nav-account-pill" class="nav-account-pill">Sign In</a>
 
         <button
           type="button"
@@ -43,7 +50,7 @@
           aria-expanded="false"
           aria-controls="mobile-drawer"
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7" />
             <line x1="4" y1="12" x2="20" y2="12" />
             <line x1="4" y1="17" x2="20" y2="17" />
@@ -53,31 +60,60 @@
 
       <div id="mobile-drawer" class="mobile-drawer">
         <nav class="nav-links" aria-label="Mobile">
-          <a href="index.html" class="nav-link is-active">Home</a>
+          <a href="index.html" class="nav-link is-active" aria-current="page">Home</a>
+          <a href="Pages/room-selection.html" class="nav-link">Rooms</a>
           <a href="offers.html" class="nav-link">Offers</a>
+          <a href="Pages/guest-reviews.html" class="nav-link">Reviews</a>
+          <a href="my-bookings.html" class="nav-link">My Bookings</a>
           <a href="contact.html" class="nav-link">Contact</a>
+          <a href="login.html" id="mobile-account-link" class="nav-link">Sign In</a>
         </nav>
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <!-- Split Hero with Curved Mountain & Hotel Arch -->
       <section class="home-hero">
         <div class="container home-hero-grid">
           <div class="home-hero-copy">
+            <span class="hero-badge">Pakistan Hospitality Collection</span>
             <h1 class="hero-headline">
               Your Next Escape<br />
               Starts Here
             </h1>
-            <p class="hero-subline">Find beautiful places to stay</p>
+            <p class="hero-subline">
+              Find beautiful places to stay across Islamabad, Murree, Hunza, Skardu, and Lahore — with instant rate calculation and verified guest reviews.
+            </p>
+            <div class="hero-quick-links">
+              <a href="Pages/room-selection.html" class="btn btn--primary">Explore Rooms</a>
+              <a href="offers.html" class="btn btn--outline">Seasonal Deals</a>
+            </div>
+            <div class="hero-metrics" aria-label="Platform highlights">
+              <div class="hero-metric">
+                <strong>5 Cities</strong>
+                <span>Curated stays</span>
+              </div>
+              <div class="hero-metric">
+                <strong>Up to 40%</strong>
+                <span>Seasonal savings</span>
+              </div>
+              <div class="hero-metric">
+                <strong>24 / 7</strong>
+                <span>Concierge support</span>
+              </div>
+            </div>
           </div>
 
           <div class="hero-arch-frame">
             <img
-              src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900&q=80&fit=crop"
-              alt="Luxury hotel resort with pool overlooking mountains and blue sky"
+              src="assets/images/hero-mountain-hotel.jpg"
+              alt="Modern luxury hotel room with elegant interior design and premium furnishings"
             />
             <div class="hero-arch-tint" aria-hidden="true"></div>
+            <div class="hero-arch-caption">
+              <strong>Pearl Continental &amp; Serena Collection</strong>
+              <span>Instant confirmation &bull; Free 24h cancellation</span>
+            </div>
           </div>
         </div>
       </section>
@@ -85,7 +121,7 @@
       <!-- Segmented Search Bar -->
       <section class="search-strip" aria-label="Search stays">
         <div class="container">
-          <form id="home-search-form" class="search-bar">
+          <form id="home-search-form" class="search-bar" novalidate>
             <div class="search-segment">
               <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                 <path d="M12 21s-7-5.686-7-11a7 7 0 1 1 14 0c0 5.314-7 11-7 11Z" />
@@ -94,7 +130,8 @@
               <div class="search-field-wrap">
                 <label for="search-destination" class="search-label">Destination</label>
                 <select id="search-destination" class="search-input">
-                  <option value="Islamabad">Islamabad</option>
+                  <option value="All">All Destinations</option>
+                  <option value="Islamabad" selected>Islamabad</option>
                   <option value="Murree Hills">Murree Hills</option>
                   <option value="Hunza Valley">Hunza Valley</option>
                   <option value="Skardu">Skardu</option>
@@ -138,7 +175,7 @@
                 <span class="search-label">Guests</span>
                 <div class="search-guests-control">
                   <button type="button" id="guest-minus" class="guest-step-btn" aria-label="Decrease guests">&minus;</button>
-                  <span id="guest-count" class="guest-count-val">2</span>
+                  <span id="guest-count" class="guest-count-val" aria-live="polite">2</span>
                   <button type="button" id="guest-plus" class="guest-step-btn" aria-label="Increase guests">+</button>
                   <input type="hidden" id="search-guests" value="2" />
                 </div>
@@ -149,6 +186,13 @@
               <button type="submit" class="btn btn--primary">Search</button>
             </div>
           </form>
+
+          <p id="search-inline-error" class="search-inline-error" role="alert"></p>
+
+          <div id="last-search-banner" class="last-search-banner" aria-live="polite">
+            <span id="last-search-text"></span>
+            <button type="button" id="rerun-last-search" class="btn btn--ghost btn--sm">Show Results</button>
+          </div>
         </div>
       </section>
 
@@ -166,6 +210,45 @@
           </a>
         </div>
       </section>
+
+      <!-- Curated Stays Across Pakistan (Dynamically Rendered) -->
+      <section class="featured-section" aria-labelledby="featured-stays-heading">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <p class="section-eyebrow">Handpicked Properties</p>
+              <h2 id="featured-stays-heading" class="section-heading">Featured Stays</h2>
+              <p class="section-lead">Filter by city and jump straight into room selection or booking checkout with your dates saved.</p>
+            </div>
+
+            <div id="home-destination-pills" class="destination-pills" role="group" aria-label="Filter featured stays by destination">
+              <button type="button" class="filter-btn active" data-dest="All">All Cities</button>
+              <button type="button" class="filter-btn" data-dest="Islamabad">Islamabad</button>
+              <button type="button" class="filter-btn" data-dest="Murree Hills">Murree</button>
+              <button type="button" class="filter-btn" data-dest="Hunza Valley">Hunza</button>
+              <button type="button" class="filter-btn" data-dest="Skardu">Skardu</button>
+              <button type="button" class="filter-btn" data-dest="Lahore">Lahore</button>
+            </div>
+          </div>
+
+          <div id="featured-stays-grid" class="stays-grid"></div>
+        </div>
+      </section>
+
+      <!-- Popular Destinations -->
+      <section class="destinations-section" aria-labelledby="destinations-heading">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <p class="section-eyebrow">Explore Pakistan</p>
+              <h2 id="destinations-heading" class="section-heading">Popular Destinations</h2>
+            </div>
+            <a href="Pages/guest-reviews.html" class="btn btn--outline btn--sm">Read Guest Reviews</a>
+          </div>
+
+          <div id="popular-destinations-grid" class="destinations-grid"></div>
+        </div>
+      </section>
     </main>
 
     <!-- Footer -->
@@ -174,11 +257,13 @@
         <a href="index.html" class="footer-brand">Book Inn</a>
 
         <nav class="footer-links-inline" aria-label="Footer">
-          <a href="contact.html">About us</a>
+          <a href="contact.html#about">About us</a>
           <span class="footer-sep" aria-hidden="true">|</span>
           <a href="contact.html">Contact</a>
           <span class="footer-sep" aria-hidden="true">|</span>
           <a href="contact.html#faqs">FAQs</a>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <a href="Pages/booking.html">Quick Book</a>
         </nav>
       </div>
     </footer>
@@ -190,6 +275,16 @@
         <div class="modal-eyebrow">Available Stays</div>
         <h2 id="modal-title" class="modal-title">Curated Book Inn Stays</h2>
         <p id="search-summary" class="modal-meta"></p>
+
+        <div class="modal-toolbar">
+          <span id="modal-match-count" class="review-date"></span>
+          <label for="modal-sort-select" class="sr-only">Sort search results</label>
+          <select id="modal-sort-select" class="modal-sort-select">
+            <option value="recommended">Recommended</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
 
         <div id="search-results" class="results-list"></div>
         <div id="search-feedback" class="form-feedback" role="status" aria-live="polite"></div>

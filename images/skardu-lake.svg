@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="sSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b4c6f"/>
+      <stop offset="65%" stop-color="#8ab3cf"/>
+      <stop offset="100%" stop-color="#f2dfd0"/>
+    </linearGradient>
+    <linearGradient id="sLake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2f8f9d"/>
+      <stop offset="100%" stop-color="#144b59"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="310" fill="url(#sSky)"/>
+  <!-- Mountains -->
+  <polygon points="0,310 160,150 320,310" fill="#344e67"/>
+  <polygon points="160,150 115,205 165,192 205,208" fill="#f7fafc"/>
+  <polygon points="240,310 430,125 620,310" fill="#263d54"/>
+  <polygon points="430,125 385,185 435,172 475,185" fill="#ffffff"/>
+  <polygon points="520,310 695,155 800,295 800,310" fill="#39536b"/>
+  <!-- Alpine Lake -->
+  <rect y="310" width="800" height="190" fill="url(#sLake)"/>
+  <!-- Mountain Reflection -->
+  <polygon points="240,310 430,455 620,310" fill="#185463" opacity="0.55"/>
+  <!-- Wooden Pier & Chalet -->
+  <rect x="65" y="275" width="76" height="36" fill="#7c4736"/>
+  <polygon points="58,275 103,245 148,275" fill="#9e3b33"/>
+  <rect x="290" y="385" width="220" height="12" fill="#6b4b35"/>
+  <rect x="310" y="397" width="8" height="35" fill="#4f3524"/>
+  <rect x="480" y="397" width="8" height="35" fill="#4f3524"/>
+  <line x1="120" y1="342" x2="680" y2="342" stroke="#b9ecee" stroke-width="1.5" opacity="0.4"/>
+  <line x1="180" y1="368" x2="620" y2="368" stroke="#b9ecee" stroke-width="1.2" opacity="0.3"/>
+</svg>

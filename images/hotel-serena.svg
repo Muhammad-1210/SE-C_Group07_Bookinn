@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="serSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f1e2e"/>
+      <stop offset="100%" stop-color="#284664"/>
+    </linearGradient>
+    <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#226e84"/>
+      <stop offset="100%" stop-color="#0f3645"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="350" fill="url(#serSky)"/>
+  <circle cx="670" cy="85" r="24" fill="#f7e7be" opacity="0.9"/>
+  <!-- Palace Facade -->
+  <rect x="105" y="135" width="590" height="215" fill="#d9cbb3"/>
+  <rect x="85" y="122" width="630" height="18" fill="#b88c3e"/>
+  <rect x="325" y="95" width="150" height="45" fill="#e7dcc8"/>
+  <path d="M360 95 Q400 55 440 95 Z" fill="#b88c3e"/>
+  <!-- Glowing Arched Windows -->
+  <g fill="#f6c773">
+    <path d="M145 215 L145 178 Q165 158 185 178 L185 215 Z"/>
+    <path d="M215 215 L215 178 Q235 158 255 178 L255 215 Z"/>
+    <path d="M285 215 L285 178 Q305 158 325 178 L325 215 Z"/>
+    <path d="M475 215 L475 178 Q495 158 515 178 L515 215 Z"/>
+    <path d="M545 215 L545 178 Q565 158 585 178 L585 215 Z"/>
+    <path d="M615 215 L615 178 Q635 158 655 178 L655 215 Z"/>
+    <path d="M365 350 L365 255 Q400 220 435 255 L435 350 Z"/>
+  </g>
+  <!-- Courtyard & Pool -->
+  <rect y="350" width="800" height="150" fill="#2c353d"/>
+  <rect x="170" y="378" width="460" height="92" rx="8" fill="url(#pool)"/>
+  <line x1="210" y1="406" x2="590" y2="406" stroke="#f6c773" stroke-width="2" opacity="0.45"/>
+  <line x1="250" y1="438" x2="550" y2="438" stroke="#f6c773" stroke-width="1.5" opacity="0.3"/>
+</svg>

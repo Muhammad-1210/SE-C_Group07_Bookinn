@@ -127,6 +127,26 @@
     }
   }
 
+  // Check whether a different account is already registered with this email
+  function isEmailTaken(email) {
+    const newEmail = email.toLowerCase();
+    const ownEmail = String(currentUser.email).toLowerCase();
+
+    // Keeping your own email is always allowed
+    if (newEmail === ownEmail) return false;
+
+    try {
+      const accounts = JSON.parse(localStorage.getItem(ACCOUNTS_KEY));
+      if (!Array.isArray(accounts)) return false;
+      return accounts.some(function (acc) {
+        return acc && acc.email && String(acc.email).toLowerCase() === newEmail;
+      });
+    } catch (err) {
+      // Bad stored data means there are no readable accounts to clash with
+      return false;
+    }
+  }
+
   /* ---------- 4. Populate Initial Values ---------- */
   function populateProfile() {
     displayNameEl.textContent = currentUser.name || 'Book Inn Member';
@@ -229,6 +249,13 @@
 
     if (!nameOk || !phoneOk || !emailOk || !cnicOk) {
       setStatus('error', 'Please fix the highlighted fields before saving.');
+      return;
+    }
+
+    // Stop the save if the email belongs to another account
+    if (isEmailTaken(emailInput.value.trim())) {
+      setFieldError(emailInput, emailError, 'This email is already registered to another account.');
+      setStatus('error', 'Please use a different email address.');
       return;
     }
 

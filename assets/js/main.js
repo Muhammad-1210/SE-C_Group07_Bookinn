@@ -75,9 +75,14 @@
    * Persist booking context for Pages/booking.html (Safa) & Pages/room-selection.html (Meerab).
    */
   function saveBookingIntent(stay, stayDates) {
-    const imagePath = stay.image && stay.image.startsWith('images/')
-      ? '../' + stay.image
-      : '../images/pearl-continental-deluxe.svg';
+    let imagePath;
+    if (stay.image && stay.image.startsWith('assets/images/')) {
+      imagePath = '../' + stay.image;
+    } else if (stay.image && stay.image.startsWith('images/')) {
+      imagePath = '../' + stay.image;
+    } else {
+      imagePath = '../assets/images/room-deluxe-real.jpg';
+    }
 
     const selectedRoom = {
       hotelName: stay.hotelName || stay.name,
@@ -164,7 +169,7 @@
       maxGuests: 3,
       rating: 4.9,
       amenities: ['Wi-Fi', 'Breakfast', 'Parking'],
-      image: 'images/room-deluxe.png',
+      image: 'assets/images/room-deluxe-real.jpg',
       linkedHotelId: 'serena-islamabad',
       description: 'Heritage-inspired luxury near Margalla Hills with landscaped courtyards and complimentary breakfast.',
     },
@@ -177,7 +182,7 @@
       maxGuests: 2,
       rating: 4.8,
       amenities: ['Wi-Fi', 'Mountain View', 'Restaurant'],
-      image: 'images/hotel-pc-murree.png',
+      image: 'assets/images/murree-pine-hotel.jpg',
       linkedHotelId: 'pc-murree',
       description: 'Pine-forest hilltop retreat offering panoramic valley views, fine dining, and 24-hour room service.',
     },
@@ -190,7 +195,7 @@
       maxGuests: 4,
       rating: 4.8,
       amenities: ['Wi-Fi', '2 Queen Beds', 'Breakfast'],
-      image: 'images/room-family.png',
+      image: 'assets/images/room-family-real.jpg',
       linkedHotelId: 'pc-murree',
       description: 'Spacious family suite with two queen beds, extra lounge seating, and pine-valley balcony views.',
     },
@@ -203,7 +208,7 @@
       maxGuests: 4,
       rating: 4.9,
       amenities: ['Wi-Fi', 'Terrace', 'Guided Treks'],
-      image: 'images/room-executive.png',
+      image: 'assets/images/room-suite-real.jpg',
       linkedHotelId: null,
       description: 'Warm timber suites overlooking Rakaposhi and Ultar peaks with organic apricot orchards.',
     },
@@ -216,7 +221,7 @@
       maxGuests: 6,
       rating: 4.7,
       amenities: ['Wi-Fi', 'Lake View', 'Bonfire'],
-      image: 'images/room-family.png',
+      image: 'assets/images/skardu-summit-peaks.jpg',
       linkedHotelId: null,
       description: 'Serene mountain base near Upper Kachura Lake with stargazing deck and Balti hospitality.',
     },
@@ -229,7 +234,7 @@
       maxGuests: 3,
       rating: 4.8,
       amenities: ['Wi-Fi', 'Rooftop Pool', 'Valet'],
-      image: 'images/room-executive.png',
+      image: 'assets/images/lahore-heritage-hotel.jpg',
       linkedHotelId: null,
       description: 'Mughal-inspired boutique luxury steps from Mall Road with courtyard dining and spa access.',
     },

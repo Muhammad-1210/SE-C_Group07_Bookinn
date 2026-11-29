@@ -25,7 +25,7 @@ window.BOOKINN_DATA = {
       address: "Jinnah Avenue, Blue Area, Islamabad",
       rating: 4.5,
       price: 22000,
-      image: "../images/hotel-crown.jpg",
+      image: "../images/hotel-crown - Copy.jpg",
       amenities: ["Wi-Fi", "Parking", "Breakfast"],
       description:
         "Refined executive suites in the heart of Islamabad with panoramic city views, modern wellness facilities, and complimentary artisan breakfast."

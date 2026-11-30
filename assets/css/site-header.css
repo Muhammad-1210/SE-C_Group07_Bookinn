@@ -1,0 +1,196 @@
+/* BookInn shared site-wide header: one navy-and-white navigation theme. */
+.site-header {
+  position: sticky !important;
+  top: 0;
+  z-index: 1000 !important;
+  width: 100%;
+  background: #0f2c59 !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(255,255,255,.16) !important;
+  box-shadow: 0 8px 24px rgba(9,29,61,.16) !important;
+  backdrop-filter: none !important;
+}
+.site-header .header-inner,
+.site-header .nav-container {
+  width: 100%;
+  max-width: 1180px;
+  min-height: 76px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.site-header .brand,
+.site-header .brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  color: #fff !important;
+  text-decoration: none;
+}
+.site-header .brand-mark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 9px;
+  background: #fff;
+  color: #0f2c59;
+  font-weight: 800;
+}
+.site-header .brand-name,
+.site-header .brand-book,
+.site-header .brand-inn {
+  color: #fff !important;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.site-header .brand-text { display:flex; align-items:center; gap:10px; }
+.site-header .brand-page-tag {
+  color: #c9dcf6 !important;
+  border-left: 1px solid rgba(255,255,255,.35);
+  padding-left: 10px;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.site-header .desktop-nav,
+.site-header .header-inner > .nav-links,
+.site-header .nav-container > .nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 999px;
+}
+.site-header .desktop-nav a,
+.site-header .nav-links a,
+.site-header a.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 11px;
+  border: 0;
+  border-radius: 999px;
+  color: rgba(255,255,255,.9) !important;
+  background: transparent;
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .2s ease, color .2s ease;
+}
+.site-header .desktop-nav a:hover,
+.site-header .nav-links a:hover,
+.site-header .desktop-nav a.active,
+.site-header .nav-links a.active,
+.site-header a.nav-link.is-active,
+.site-header a.nav-link.active {
+  color: #0f2c59 !important;
+  background: #fff !important;
+}
+.site-header .header-actions { display:flex; align-items:center; gap:10px; }
+.site-header .nav-account-pill,
+.site-header .header-actions .btn-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 16px;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  background: #fff !important;
+  color: #0f2c59 !important;
+  font-size: .84rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-header .wishlist-count-pill,
+.site-header .nav-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #dceaff;
+  color: #0f2c59;
+  font-size: .7rem;
+  font-weight: 800;
+}
+.site-header .mobile-toggle,
+.site-header .nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.site-header .mobile-drawer {
+  display: none;
+  padding: 12px 24px 18px;
+  background: #0f2c59;
+  border-top: 1px solid rgba(255,255,255,.15);
+}
+.site-header .mobile-drawer.is-open { display:block; }
+.site-header .mobile-drawer .nav-links {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:5px;
+  padding:0;
+  border:0;
+  background:transparent;
+}
+.site-header .mobile-drawer .nav-links a { justify-content:flex-start; border-radius:8px; }
+@media (max-width: 1050px) {
+  .site-header .desktop-nav,
+  .site-header .header-inner > .nav-links,
+  .site-header .nav-container > .nav-links { display:none; }
+  .site-header .mobile-toggle,
+  .site-header .nav-toggle { display:inline-flex; }
+  .site-header .nav-container { flex-wrap:wrap; }
+  .site-header .nav-container > .nav-links.open {
+    display:flex;
+    flex: 1 0 100%;
+    flex-direction:column;
+    align-items:stretch;
+    gap:4px;
+    padding:10px;
+    border-radius:12px;
+    background:#12396f;
+  }
+  .site-header .nav-container > .nav-links.open li { display:block; }
+  .site-header .nav-container > .nav-links.open li + li::before { content:none; }
+  .site-header .nav-container > .nav-links.open a { width:100%; justify-content:flex-start; }
+}
+@media (max-width: 560px) {
+  .site-header .header-inner,
+  .site-header .nav-container { min-height:66px; padding:10px 16px; }
+  .site-header .brand-name,
+  .site-header .brand-book,
+  .site-header .brand-inn { font-size:1.4rem; }
+  .site-header .brand-page-tag { display:none; }
+}

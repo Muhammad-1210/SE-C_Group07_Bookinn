@@ -41,20 +41,8 @@ window.BOOKINN_DATA = {
     {
       id: "murree",
       name: "Murree",
-      tagline: "Enjoy beautiful mountain view.",
+      tagline: "Enjoy beautiful mountain views.",
       image: "../images/murree-mountains.jpg"
-    },
-    {
-      id: "hunza",
-      name: "Hunza",
-      tagline: "Discover breathtaking scenery.",
-      image: "../images/hunza-valley.jpg"
-    },
-    {
-      id: "skardu",
-      name: "Skardu",
-      tagline: "Explore lakes and landscapes.",
-      image: "../images/skardu-lake.jpg"
     }
   ],
 

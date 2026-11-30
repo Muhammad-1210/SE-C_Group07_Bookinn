@@ -194,3 +194,33 @@
   .site-header .brand-inn { font-size:1.4rem; }
   .site-header .brand-page-tag { display:none; }
 }
+
+/* Same shared treatment for the Bootstrap booking-flow header. */
+.bookinn-header {
+  position: sticky; top: 0; z-index: 1000; width: 100%;
+  background: #0f2c59 !important; color: #fff !important;
+  box-shadow: 0 8px 24px rgba(9,29,61,.16);
+}
+.bookinn-header .navbar {
+  max-width: 1180px; min-height: 76px; margin: 0 auto;
+  padding: 12px 24px !important;
+}
+.bookinn-header .bookinn-brand,
+.bookinn-header .bookinn-brand-text { color:#fff !important; font-weight:700; }
+.bookinn-header .bookinn-nav-list .nav-link {
+  margin: 2px; padding: 8px 11px !important; border-radius: 999px;
+  color: rgba(255,255,255,.9) !important; font-size: .84rem; font-weight: 600;
+}
+.bookinn-header .bookinn-nav-list .nav-link:hover,
+.bookinn-header .bookinn-nav-list .nav-link:focus {
+  color:#0f2c59 !important; background:#fff !important;
+}
+.bookinn-header .bookinn-toggler { border-color:rgba(255,255,255,.55) !important; }
+.bookinn-header .navbar-toggler-icon { filter: invert(1) grayscale(1) brightness(2); }
+@media (max-width: 767.98px) {
+  .bookinn-header .navbar { padding:10px 16px !important; }
+  .bookinn-header .navbar-collapse { width:100%; padding-top:10px; }
+  .bookinn-header .bookinn-nav-list {
+    gap:4px; padding:8px; border-radius:12px; background:#12396f;
+  }
+}

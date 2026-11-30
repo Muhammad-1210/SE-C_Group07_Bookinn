@@ -83,7 +83,7 @@ window.BOOKINN_MEERAB_DATA = {
       id: "serena-islamabad",
       name: "Islamabad Serena Hotel",
       city: "Islamabad, Capital Territory",
-      image: "../images/hotel-pc-murree.png",
+      image: "../images/hotel-serena.jpg",
       imageAlt: "Islamabad Serena Hotel building and landscaped courtyard",
       baseRating: 4.9,
       baseReviewCount: 312,

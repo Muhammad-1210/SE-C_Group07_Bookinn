@@ -1,108 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hotel Details | BookInn</title>
-  <link rel="stylesheet" href="../css/meerab-pages.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Details | Bookinn</title>
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav-container" aria-label="Main navigation">
-      <a class="brand-logo" href="../index.html">
-        <svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M3 7a1 1 0 0 1 1 1v6h16v-3a3 3 0 0 0-3-3h-6a1 1 0 0 0-1 1v5H4V8a1 1 0 0 1-1-1zm4.5 4.5A1.75 1.75 0 1 0 7.5 8a1.75 1.75 0 0 0 0 3.5zM2 15v3h2v-1h16v1h2v-3H2z"/>
-        </svg>
-        <span><span class="brand-book">Book</span><span class="brand-inn">Inn</span></span>
-      </a>
-      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
-      <ul id="nav-links" class="nav-links">
-        <li><a href="../index.html">Home</a></li>
-        <li><a class="active" href="hotels.html">Hotels</a></li>
-        <li><a href="destinations.html">Destinations</a></li>
-        <li><a href="wishlist.html" id="nav-wishlist-link">Wishlist <span id="nav-wishlist-count" class="nav-badge" style="display:none;">0</span></a></li>
-        <li><a href="../offers.html">Offers</a></li>
-        <li><a href="../login.html">Login</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <div class="page-subnav">
-    <div class="page-subnav-inner">
-      <div class="subnav-tabs" role="navigation" aria-label="Hotel section navigation">
-        <a class="subnav-tab active" href="hotel-details.html">Hotel Details</a>
-        <a class="subnav-tab" href="room-selection.html">Room Selection</a>
-        <a class="subnav-tab" href="guest-reviews.html">Guest Reviews</a>
-      </div>
-      <div class="hotel-switcher">
-        <label for="hotel-switcher-select">Viewing Hotel:</label>
-        <select id="hotel-switcher-select"></select>
-      </div>
-    </div>
-  </div>
-
-  <main class="main-content">
-    <section class="card-panel" aria-labelledby="hotel-title">
-      <div class="hotel-header-bar">
-        <div class="hotel-title-group">
-          <h1 id="hotel-title">Pearl Continental Murree</h1>
-          <p id="hotel-location" class="hotel-location">Murree, Punjab</p>
-        </div>
-        <button id="wishlist-toggle-btn" class="wishlist-btn" type="button" aria-pressed="false">
-          <span aria-hidden="true">&#9825;</span> Save to Wishlist
-        </button>
-      </div>
-
-      <div id="wishlist-feedback" class="alert-box alert-success" style="display:none;" role="status"></div>
-
-      <div class="hotel-details-grid">
-        <div>
-          <div class="hotel-photo-wrap">
-            <img id="hotel-hero-img" class="hotel-hero-img" src="../images/hotel-pc-murree.png" alt="Pearl Continental Murree hotel exterior" />
-          </div>
-          <div class="hotel-rating-summary">
-            <span id="hotel-stars-container"></span>
-            <strong id="hotel-rating-score">4.8</strong>
-            <a id="hotel-reviews-link" class="review-link" href="guest-reviews.html">(256 reviews)</a>
-          </div>
-        </div>
-
-        <div class="hotel-info-col">
-          <h2>About This Hotel</h2>
-          <p id="hotel-description" class="hotel-description">
-            Beautiful mountain views, comfortable rooms, restaurant and free Wi-Fi.
-          </p>
-
-          <h2>Amenities</h2>
-          <div id="amenities-grid" class="amenities-grid" role="list"></div>
-          <div id="amenity-detail-box" class="amenity-detail-box" aria-live="polite">
-            Click any amenity icon above to view service details.
-          </div>
-
-          <div id="hotel-price-pill" class="price-pill">From PKR 18,500/night</div>
-
-          <div class="hotel-cta-stack">
-            <a id="view-rooms-btn" class="btn btn-primary btn-block" href="room-selection.html">VIEW ROOMS</a>
-            <a class="btn btn-outline btn-block" href="guest-reviews.html">VIEW GUEST REVIEWS</a>
-          </div>
-        </div>
-      </div>
-    </section>
+  <header></header>
+  <main>
+    <h1>Hotel Details</h1>
   </main>
-
-  <footer class="site-footer">
-    <div class="footer-links">
-      <a href="../index.html">Home</a>
-      <a href="../offers.html">Offers</a>
-      <a href="../contact.html">Contact</a>
-      <a href="../my-bookings.html">My Bookings</a>
-    </div>
-    <div>&copy; 2026 BookInn. All rights reserved.</div>
-    <p class="footer-disclosure">Images on this website were extracted from the BookInn AI-generated design prototype.</p>
-  </footer>
-
-  <script src="../js/hotels-data.js"></script>
-  <script src="../js/common.js"></script>
-  <script src="../js/hotel-details.js"></script>
+  <footer></footer>
 </body>
 </html>

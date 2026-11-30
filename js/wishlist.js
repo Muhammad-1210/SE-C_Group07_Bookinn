@@ -252,7 +252,7 @@ window.BookInnUI = (() => {
           phone: existingDraft.phone || (user && user.phone) || ""
         });
         localStorage.setItem("bookingDraft", JSON.stringify(nextDraft));
-        window.location.href = "booking.html";
+        window.location.href = "room-selection.html?hotel=" + encodeURIComponent(hotel.id);
       });
     }
     document.addEventListener("keydown", (e) => {

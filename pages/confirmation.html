@@ -1,83 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Booking Confirmed</title>
-  <!-- Google Fonts for Book Inn header & UI -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Bootstrap 5 CSS CDN -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Shared Bookinn member styles -->
-  <link rel="stylesheet" href="../css/member4.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Confirmed — Book Inn</title>
+  <!-- Google Fonts (matches index.html) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Booking pages stylesheet -->
+  <link rel="stylesheet" href="../css/booking.css" />
 </head>
 <body>
-  <!-- Shared Header -->
-  <header class="bookinn-header">
-    <nav class="navbar navbar-expand-md py-3" aria-label="Primary Navigation">
-      <div class="container">
-        <a class="bookinn-brand" href="../index.html" aria-label="Book Inn Home">
-          <svg class="bookinn-logo-icon" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <rect x="1.5" y="1.5" width="33" height="33" rx="8" stroke="#1B3A5C" stroke-width="2" />
-            <path d="M10 27V15C10 10.58 13.58 7 18 7C22.42 7 26 10.58 26 15V27" stroke="#1B3A5C" stroke-width="2" />
-            <line x1="7" y1="27" x2="29" y2="27" stroke="#1B3A5C" stroke-width="2" />
-          </svg>
-          <span class="bookinn-brand-text">Book Inn</span>
-        </a>
+  <!-- Shared Header (matches index.html) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="Book Inn Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="33" height="33" rx="8" stroke="#0F2C59" stroke-width="1.8" />
+          <path d="M10 26V14C10 9.58 13.58 6 18 6C22.42 6 26 9.58 26 14V26" stroke="#1D5BB8" stroke-width="1.8" />
+          <line x1="8" y1="26" x2="28" y2="26" stroke="#0F2C59" stroke-width="1.8" />
+        </svg>
+        <span class="brand-name">Book Inn</span>
+      </a>
 
-        <button
-          class="navbar-toggler bookinn-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#mainNav"
-          aria-controls="mainNav"
-          aria-expanded="false"
-          aria-label="Toggle navigation menu"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../offers.html" class="nav-link">Offers</a>
+        <a href="../about.html" class="nav-link">Contact</a>
+      </nav>
 
-        <div class="collapse navbar-collapse justify-content-end" id="mainNav">
-          <ul class="navbar-nav bookinn-nav-list mt-3 mt-md-0">
-            <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="hotels.html">Hotels</a></li>
-            <li class="nav-item"><a class="nav-link" href="destinations.html">Destinations</a></li>
-            <li class="nav-item"><a class="nav-link" href="offers.html">Offers</a></li>
-            <li class="nav-item"><a class="nav-link" href="my-bookings.html">My Bookings</a></li>
-            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-            <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
-          </ul>
-        </div>
-      </div>
-    </nav>
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="mobile-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <nav class="nav-links" aria-label="Mobile">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../offers.html" class="nav-link">Offers</a>
+        <a href="../about.html" class="nav-link">Contact</a>
+      </nav>
+    </div>
   </header>
 
   <main class="py-4 py-md-5">
     <div class="container">
-      <!-- Confirmation view rendered dynamically by JavaScript -->
+      <!-- Rendered dynamically by js/booking.js -->
       <div id="confirmationContainer" aria-live="polite"></div>
     </div>
   </main>
 
-  <!-- Shared Footer -->
-  <footer class="bookinn-footer py-4">
-    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <span class="fw-bold">Bookinn</span>
-      <nav aria-label="Footer Navigation" class="d-flex flex-wrap align-items-center gap-2">
-        <a href="contact.html">Contact</a>
-        <span aria-hidden="true">|</span>
-        <a href="faq.html">FAQ</a>
-        <span aria-hidden="true">|</span>
-        <span>2026 Bookinn</span>
+  <!-- Shared Footer (matches index.html) -->
+  <footer class="site-footer">
+    <div class="container footer-bar">
+      <a href="../index.html" class="footer-brand">Book Inn</a>
+
+      <nav class="footer-links-inline" aria-label="Footer">
+        <a href="../about.html">About us</a>
+        <span class="footer-sep" aria-hidden="true">|</span>
+        <a href="../about.html#contact-section">Contact</a>
+        <span class="footer-sep" aria-hidden="true">|</span>
+        <a href="../about.html#faqs">FAQs</a>
       </nav>
     </div>
   </footer>
 
-  <!-- Bootstrap 5 JS Bundle CDN -->
+  <!-- Bootstrap 5 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <!-- Confirmation page logic -->
-  <script src="../js/confirmation.js"></script>
+  <!-- Booking JavaScript -->
+  <script src="../js/booking.js"></script>
 </body>
 </html>

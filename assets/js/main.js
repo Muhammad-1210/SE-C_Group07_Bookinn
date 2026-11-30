@@ -72,7 +72,7 @@
   }
 
   /**
-   * Persist booking context for Pages/booking.html (Safa) & Pages/room-selection.html (Meerab).
+   * Persist booking context for pages/booking.html (Safa) & pages/room-selection.html (Meerab).
    */
   function saveBookingIntent(stay, stayDates) {
     let imagePath;
@@ -368,8 +368,8 @@
       featuredGrid.innerHTML = items
         .map((stay) => {
           const roomSelectionHref = stay.linkedHotelId
-            ? `Pages/room-selection.html?hotel=${encodeURIComponent(stay.linkedHotelId)}`
-            : 'Pages/room-selection.html';
+            ? `pages/room-selection.html?hotel=${encodeURIComponent(stay.linkedHotelId)}`
+            : 'pages/room-selection.html';
 
           const amenityTags = stay.amenities
             .map((a) => `<span class="amenity-chip">${escapeHTML(a)}</span>`)
@@ -408,7 +408,7 @@
           const stay = STAYS_CATALOG.find((s) => s.id === btn.dataset.stayId);
           if (!stay) return;
           saveBookingIntent(stay, getCurrentDates());
-          window.location.href = 'Pages/booking.html';
+          window.location.href = 'pages/booking.html';
         });
       });
 
@@ -585,7 +585,7 @@
           const stay = STAYS_CATALOG.find((s) => s.id === btn.dataset.stayId);
           if (!stay) return;
           saveBookingIntent(stay, { checkIn, checkOut, guests });
-          window.location.href = 'Pages/booking.html';
+          window.location.href = 'pages/booking.html';
         });
       });
     }

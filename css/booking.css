@@ -1,0 +1,605 @@
+/* ==========================================================================
+   Book Inn — Booking, Payment & Confirmation Styles
+   Uses the same header, footer, logo, colours, and fonts as index.html
+   ========================================================================== */
+
+:root {
+  --bg-white: #ffffff;
+  --bg-ice: #f4f8fd;
+  --bg-sky-soft: #eaf1fa;
+  --bg-navy: #0f2c59;
+  --bg-navy-deep: #091d3d;
+
+  --blue-primary: #144272;
+  --blue-accent: #1d5bb8;
+  --blue-accent-hover: #154794;
+  --blue-border: #c9daec;
+  --blue-border-strong: #0f2c59;
+
+  --text-primary: #0f2c59;
+  --text-body: #2e435c;
+  --text-muted: #5f748e;
+  --text-on-dark: #ffffff;
+
+  --status-green: #1e7e48;
+  --status-red: #c93b3b;
+
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 12px 32px -12px rgba(15, 44, 89, 0.12);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-white);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.container {
+  max-width: 1180px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue-accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Shared Header (Matches index.html)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1.5px solid var(--blue-border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  gap: 1.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--bg-navy);
+}
+
+.brand:hover {
+  color: var(--bg-navy);
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--bg-navy);
+  line-height: 1;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.site-header .nav-link {
+  position: relative;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-body);
+  padding: 0.35rem 0;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.site-header .nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--blue-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.2s ease;
+}
+
+.site-header .nav-link:hover,
+.site-header .nav-link.is-active {
+  color: var(--bg-navy);
+  font-weight: 600;
+}
+
+.site-header .nav-link:hover::after,
+.site-header .nav-link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.mobile-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--blue-border);
+  background: none;
+  color: var(--bg-navy);
+}
+
+.mobile-drawer {
+  display: none;
+  border-top: 1px solid var(--blue-border);
+  background-color: var(--bg-white);
+  padding: 1rem 1.25rem 1.5rem;
+}
+
+.mobile-drawer.is-open {
+  display: block;
+}
+
+.mobile-drawer .nav-links {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+@media (max-width: 680px) {
+  .header-inner .nav-links {
+    display: none;
+  }
+
+  .mobile-toggle {
+    display: inline-flex;
+  }
+}
+
+/* ==========================================================================
+   Headings, Cards & Buttons
+   ========================================================================== */
+.page-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-weight: 600;
+  color: var(--bg-navy);
+  line-height: 1.15;
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--bg-navy);
+}
+
+.bookinn-card {
+  background-color: var(--bg-ice);
+  border: 1.5px solid var(--blue-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-bookinn-primary {
+  background-color: var(--bg-navy);
+  color: var(--text-on-dark);
+  border: none;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  padding: 0.72rem 1.65rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-bookinn-primary:hover,
+.btn-bookinn-primary:focus-visible {
+  background-color: var(--blue-accent);
+  color: var(--text-on-dark);
+}
+
+.btn-bookinn-outline {
+  border: 1.5px solid var(--bg-navy);
+  color: var(--bg-navy);
+  background-color: var(--bg-white);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  padding: 0.7rem 1.5rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-bookinn-outline:hover,
+.btn-bookinn-outline:focus-visible {
+  background-color: var(--bg-navy);
+  color: var(--text-on-dark);
+}
+
+.back-link {
+  color: var(--blue-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.back-link:hover {
+  color: var(--blue-accent);
+}
+
+/* ==========================================================================
+   Form Controls & Guest Stepper
+   ========================================================================== */
+.form-label {
+  color: var(--bg-navy);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.form-control {
+  background-color: var(--bg-white);
+  border: 1.5px solid var(--blue-border);
+  border-radius: var(--radius-sm);
+  color: var(--bg-navy);
+}
+
+.form-control:focus {
+  border-color: var(--blue-accent);
+  box-shadow: 0 0 0 0.2rem rgba(29, 91, 184, 0.16);
+}
+
+.form-control.is-invalid-field {
+  border-color: var(--status-red);
+}
+
+.field-error {
+  color: var(--status-red);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: 0.3rem;
+  min-height: 1.2em;
+}
+
+.guest-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: var(--bg-white);
+  border: 1.5px solid var(--blue-border);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.65rem;
+}
+
+.btn-stepper {
+  background-color: var(--bg-navy);
+  color: var(--text-on-dark);
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.btn-stepper:hover:not(:disabled) {
+  background-color: var(--blue-accent);
+}
+
+.btn-stepper:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.guest-count-text {
+  min-width: 1.75rem;
+  text-align: center;
+  font-weight: 700;
+  color: var(--bg-navy);
+}
+
+/* ==========================================================================
+   Summary Card & Price Breakdown
+   ========================================================================== */
+.summary-room-img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--blue-border);
+  background-color: var(--bg-white);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.42rem;
+  color: var(--text-primary);
+}
+
+.summary-muted {
+  color: var(--text-muted);
+}
+
+.summary-total {
+  border-top: 1.5px solid var(--blue-border);
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--bg-navy);
+}
+
+.text-success-bookinn {
+  color: var(--status-green);
+}
+
+.badge-success-bookinn {
+  background-color: var(--status-green);
+  color: var(--text-on-dark);
+}
+
+/* ==========================================================================
+   Payment Tabs, Timer & Policy Accordion
+   ========================================================================== */
+.payment-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.payment-tab-btn {
+  background-color: var(--bg-white);
+  color: var(--bg-navy);
+  border: 1.5px solid var(--blue-border);
+  border-radius: var(--radius-pill);
+  padding: 0.5rem 1.1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.payment-tab-btn:hover {
+  border-color: var(--blue-accent);
+}
+
+.payment-tab-btn.active {
+  background-color: var(--bg-navy);
+  color: var(--text-on-dark);
+  border-color: var(--bg-navy);
+}
+
+.timer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--bg-ice);
+  border: 1.5px solid var(--blue-border);
+  color: var(--bg-navy);
+  border-radius: var(--radius-pill);
+  padding: 0.45rem 0.95rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.timer-badge.is-expired {
+  border-color: var(--status-red);
+  color: var(--status-red);
+}
+
+.secure-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.policy-accordion .accordion-item {
+  background-color: var(--bg-white);
+  border: 1.5px solid var(--blue-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.policy-accordion .accordion-button {
+  background-color: var(--bg-white);
+  color: var(--bg-navy);
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+}
+
+.policy-accordion .accordion-button:not(.collapsed) {
+  background-color: var(--bg-sky-soft);
+  color: var(--bg-navy);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Progress Steps & Confirmation Page
+   ========================================================================== */
+.booking-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.85rem;
+}
+
+.progress-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.progress-step.is-active,
+.progress-step.is-done {
+  color: var(--bg-navy);
+}
+
+.progress-step-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--bg-white);
+  border: 1.5px solid var(--blue-border);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.progress-step.is-active .progress-step-dot {
+  background-color: var(--blue-accent);
+  border-color: var(--blue-accent);
+  color: var(--text-on-dark);
+}
+
+.progress-step.is-done .progress-step-dot {
+  background-color: var(--status-green);
+  border-color: var(--status-green);
+  color: var(--text-on-dark);
+}
+
+.progress-step-sep {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.confirm-tick-circle {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background-color: var(--status-green);
+  color: var(--text-on-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.booking-ref-box {
+  display: inline-block;
+  background-color: var(--bg-ice);
+  border: 1.5px solid var(--blue-border);
+  border-radius: var(--radius-md);
+  padding: 0.65rem 1.4rem;
+}
+
+.booking-ref-code {
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--bg-navy);
+}
+
+/* ==========================================================================
+   Shared Footer (Matches index.html)
+   ========================================================================== */
+.site-footer {
+  background-color: var(--bg-navy);
+  color: var(--text-on-dark);
+  padding-block: 2.25rem;
+  margin-top: auto;
+}
+
+.footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.footer-brand {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--text-on-dark);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.footer-brand:hover {
+  color: var(--text-on-dark);
+}
+
+.footer-links-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.footer-links-inline a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-links-inline a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-sep {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+@media (max-width: 680px) {
+  .footer-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+@media print {
+  .site-header,
+  .site-footer,
+  .no-print {
+    display: none !important;
+  }
+
+  .bookinn-card {
+    background-color: #ffffff;
+    border: 1px solid #999999;
+    box-shadow: none;
+  }
+}

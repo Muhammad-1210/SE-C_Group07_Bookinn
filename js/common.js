@@ -41,12 +41,16 @@
     if (stored && hotels.some((h) => h.id === stored)) {
       return stored;
     }
-    return hotels.length > 0 ? hotels[0].id : "pc-murree";
+    if (stored) {
+      localStorage.removeItem(STORAGE_KEYS.selectedHotel);
+    }
+    const defaultHotel = hotels.find((h) => h.id === "pc-murree") || hotels[0];
+    return defaultHotel ? defaultHotel.id : "";
   }
 
   function getHotelById(hotelId) {
     const hotels = window.BOOKINN_MEERAB_DATA ? window.BOOKINN_MEERAB_DATA.hotels : [];
-    return hotels.find((h) => h.id === hotelId) || hotels[0];
+    return hotels.find((h) => h.id === hotelId) || hotels.find((h) => h.id === "pc-murree") || null;
   }
 
   function formatPKR(amount) {

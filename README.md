@@ -6,7 +6,7 @@ Theme #25: Hotel Booking (Travel and Hospitality) — Group 07 (SE-C)
 ## Links
 - Live Website: `https://muhammad-1210.github.io/SE-C_Group07_Bookinn/`
 - GitHub Repository: `https://github.com/Muhammad-1210/SE-C_Group07_Bookinn`
-- Google Form: `https://docs.google.com/forms/d/1RfKKwhgAs6Z8dvMECNtk_xYf1avLPr4QA3T_IcJS2b0/edit`
+- Google Form: `https://forms.gle/e5bybUES52NoMDXy8`
 
 ## Feature Table
 | Feature | Category | Page | Member |

@@ -23,7 +23,7 @@
       promoHint: 'Eligible for extra 10% at Payment with SAVE10',
       maxGuests: 3,
       image: 'assets/images/lahore-heritage-hotel.jpg',
-      linkedHotelId: null,
+      linkedHotelId: 'lahore-heritage',
       description: 'Grand Mughal-inspired suites near Mall Road with complimentary breakfast and courtyard access.',
     },
     {
@@ -38,7 +38,7 @@
       promoHint: 'Apply WELCOME500 at Payment for Rs. 500 extra off',
       maxGuests: 4,
       image: 'assets/images/skardu-summit-peaks.jpg',
-      linkedHotelId: null,
+      linkedHotelId: 'shangrila-skardu',
       description: 'Base-camp luxury near Upper Kachura Lake featuring stargazing decks and curated Balti dining.',
     },
     {
@@ -53,7 +53,7 @@
       promoHint: 'Stackable with SAVE10 on card & wallet checkout',
       maxGuests: 3,
       image: 'assets/images/karachi-coastal-beach.jpg',
-      linkedHotelId: null,
+      linkedHotelId: 'coastal-pearl',
       description: 'Oceanfront rooms overlooking the Arabian Sea with sundeck pool and private lounge access.',
     },
     {
@@ -68,7 +68,7 @@
       promoHint: 'Includes complimentary guided orchard walk',
       maxGuests: 4,
       image: 'assets/images/hunza-mountains.jpg',
-      linkedHotelId: null,
+      linkedHotelId: 'serena-hunza',
       description: 'Cosy wooden mountain suites with Karakoram sunrise views and organic breakfast included.',
     },
     {

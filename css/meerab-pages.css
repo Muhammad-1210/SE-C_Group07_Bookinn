@@ -150,17 +150,18 @@ img {
 .nav-links li + li::before {
   content: "|";
   color: rgba(255, 255, 255, 0.35);
-  margin: 0 0.45rem;
-  font-size: 0.85rem;
+  margin: 0 0.25rem;
+  font-size: 0.8rem;
 }
 
 .nav-links a {
   text-decoration: none;
   color: rgba(255, 255, 255, 0.92);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 500;
-  padding: 0.35rem 0.55rem;
+  padding: 0.35rem 0.45rem;
   border-radius: var(--radius-sm);
+  white-space: nowrap;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -1027,7 +1028,7 @@ img {
 /* ==========================================================================
    Responsive Mobile Breakpoint (matches mobile prototype view)
    ========================================================================== */
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .nav-toggle {
     display: inline-block;
   }

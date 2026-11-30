@@ -23,7 +23,7 @@
   }
 
   if (!getLoggedInUser()) {
-    window.location.href = 'login.html';
+    window.location.href = 'login.html?redirect=my-bookings.html';
     return;
   }
 
@@ -76,19 +76,76 @@
         '</svg>'
     );
 
-  // Only seed samples if the "bookinn_bookings" key does not exist yet
+  // Only seed samples if the "bookinn_bookings" key does not exist yet,
+  // and merge any confirmed bookings created in Payment or Room Selection flows.
   function loadBookings() {
     const raw = localStorage.getItem(BOOKINGS_KEY);
+    let list;
     if (raw === null) {
-      localStorage.setItem(BOOKINGS_KEY, JSON.stringify(SAMPLE_BOOKINGS));
-      return SAMPLE_BOOKINGS.slice();
+      list = SAMPLE_BOOKINGS.slice();
+    } else {
+      try {
+        const parsed = JSON.parse(raw);
+        list = Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        list = [];
+      }
     }
+
+    const existingIds = new Set(list.map(function (b) { return b && b.id; }));
+    let changed = raw === null;
+
+    // Sync from Member 4 payment flow ("bookings")
     try {
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
+      const paidList = JSON.parse(localStorage.getItem('bookings'));
+      if (Array.isArray(paidList)) {
+        paidList.forEach(function (pb) {
+          if (!pb || !pb.bookingRef || existingIds.has(pb.bookingRef)) return;
+          const room = pb.room || {};
+          list.unshift({
+            id: pb.bookingRef,
+            hotelName: room.hotelName || 'Book Inn Hotel',
+            roomType: room.roomType || 'Deluxe Room',
+            checkIn: pb.checkIn || '',
+            checkOut: pb.checkOut || '',
+            guests: Number(pb.guests) || 1,
+            totalPrice: Number(pb.amountPaid !== undefined ? pb.amountPaid : pb.total) || 0,
+            status: 'upcoming',
+            image: room.image || ''
+          });
+          existingIds.add(pb.bookingRef);
+          changed = true;
+        });
+      }
     } catch (err) {
-      return [];
+      // Ignore malformed JSON
     }
+
+    // Sync from Room Selection confirmation ("bookinn_confirmed_booking")
+    try {
+      const roomBooking = JSON.parse(localStorage.getItem('bookinn_confirmed_booking'));
+      if (roomBooking && roomBooking.reference && !existingIds.has(roomBooking.reference)) {
+        list.unshift({
+          id: roomBooking.reference,
+          hotelName: roomBooking.hotelName || 'Book Inn Hotel',
+          roomType: roomBooking.roomName || 'Deluxe Room',
+          checkIn: roomBooking.checkin || '',
+          checkOut: roomBooking.checkout || '',
+          guests: Number(roomBooking.guests) || 1,
+          totalPrice: Number(roomBooking.total) || 0,
+          status: 'upcoming'
+        });
+        existingIds.add(roomBooking.reference);
+        changed = true;
+      }
+    } catch (err) {
+      // Ignore malformed JSON
+    }
+
+    if (changed) {
+      localStorage.setItem(BOOKINGS_KEY, JSON.stringify(list));
+    }
+    return list;
   }
 
   function saveBookings(list) {
@@ -206,7 +263,8 @@
     media.className = 'booking-card-media';
 
     const img = document.createElement('img');
-    img.src = 'assets/images/hero-mountain-hotel.svg';
+    const rawImg = booking.image ? String(booking.image) : '';
+    img.src = rawImg ? (rawImg.startsWith('../') ? rawImg.slice(3) : rawImg) : 'assets/images/hero-mountain-hotel.svg';
     img.alt = booking.hotelName + ' exterior view';
     img.addEventListener('error', function () {
       if (img.src !== FALLBACK_SVG) img.src = FALLBACK_SVG;
@@ -327,7 +385,7 @@
       emptyDesc.textContent = 'Explore our curated hotels across Pakistan to plan your next stay.';
 
       const browseLink = document.createElement('a');
-      browseLink.href = 'hotels.html';
+      browseLink.href = 'Pages/hotels.html';
       browseLink.className = 'btn btn--primary';
       browseLink.textContent = 'Browse Hotels';
 

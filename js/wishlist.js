@@ -6,6 +6,28 @@ window.BookInnUI = (() => {
   let onWishlistChange = null;
   let activeModalHotelId = null;
 
+  function getLoggedInUser() {
+    const raw = localStorage.getItem("bookinn_user") || sessionStorage.getItem("bookinn_user");
+    if (!raw) return null;
+    try {
+      const parsed = JSON.parse(raw);
+      return parsed && parsed.email ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function syncAccountButton() {
+    const btn = document.getElementById("nav-account-btn");
+    if (!btn) return;
+    const user = getLoggedInUser();
+    if (!user) return;
+    const firstName = (user.name || "Member").trim().split(/\s+/)[0];
+    btn.textContent = `Hi, ${firstName}`;
+    btn.href = "../profile.html";
+    btn.setAttribute("aria-label", `Signed in as ${user.name || user.email}. Go to Profile.`);
+  }
+
   function formatPKR(amount) {
     return "PKR " + Number(amount).toLocaleString("en-PK");
   }
@@ -145,6 +167,12 @@ window.BookInnUI = (() => {
       .join("");
 
     syncModalSaveButton();
+
+    const detailsLink = document.getElementById("modal-details-link");
+    if (detailsLink) {
+      detailsLink.href = `hotel-details.html?hotel=${encodeURIComponent(hotel.id)}`;
+    }
+
     backdrop.classList.add("open");
     backdrop.setAttribute("aria-hidden", "false");
   }
@@ -160,10 +188,13 @@ window.BookInnUI = (() => {
   function initShared(changeCallback) {
     onWishlistChange = changeCallback || null;
     updateWishlistBadges();
+    syncAccountButton();
 
     const backdrop = document.getElementById("hotel-modal");
     const closeBtn = document.getElementById("modal-close-btn");
     const saveBtn = document.getElementById("modal-save-btn");
+    const bookBtn = document.getElementById("modal-book-btn");
+    const detailsLink = document.getElementById("modal-details-link");
 
     if (closeBtn) {
       closeBtn.addEventListener("click", closeHotelModal);
@@ -178,6 +209,50 @@ window.BookInnUI = (() => {
         if (!activeModalHotelId) return;
         toggleHotel(activeModalHotelId);
         syncModalSaveButton();
+      });
+    }
+    if (detailsLink) {
+      detailsLink.addEventListener("click", () => {
+        if (activeModalHotelId) {
+          localStorage.setItem("bookinn_selected_hotel", JSON.stringify(activeModalHotelId));
+        }
+      });
+    }
+    if (bookBtn) {
+      bookBtn.addEventListener("click", () => {
+        if (!activeModalHotelId) return;
+        const hotel = window.BOOKINN_DATA.hotels.find((h) => h.id === activeModalHotelId);
+        if (!hotel) return;
+
+        localStorage.setItem("selectedRoom", JSON.stringify({
+          hotelName: hotel.fullName,
+          city: hotel.city,
+          roomType: "Deluxe Room",
+          pricePerNight: hotel.price,
+          image: hotel.image
+        }));
+        localStorage.setItem("bookinn_selected_hotel", JSON.stringify(hotel.id));
+
+        const checkinEl = document.getElementById("search-checkin");
+        const checkoutEl = document.getElementById("search-checkout");
+        const guestsEl = document.getElementById("search-guests");
+        let existingDraft = {};
+        try {
+          existingDraft = JSON.parse(localStorage.getItem("bookingDraft")) || {};
+        } catch {
+          existingDraft = {};
+        }
+        const user = getLoggedInUser();
+        const nextDraft = Object.assign({}, existingDraft, {
+          checkIn: (checkinEl && checkinEl.value) || existingDraft.checkIn || "",
+          checkOut: (checkoutEl && checkoutEl.value) || existingDraft.checkOut || "",
+          guests: Number((guestsEl && guestsEl.value) || existingDraft.guests || 2),
+          fullName: existingDraft.fullName || (user && user.name) || "",
+          email: existingDraft.email || (user && user.email) || "",
+          phone: existingDraft.phone || (user && user.phone) || ""
+        });
+        localStorage.setItem("bookingDraft", JSON.stringify(nextDraft));
+        window.location.href = "booking.html";
       });
     }
     document.addEventListener("keydown", (e) => {

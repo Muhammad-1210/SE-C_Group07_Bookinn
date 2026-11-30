@@ -209,7 +209,7 @@
       rating: 4.9,
       amenities: ['Wi-Fi', 'Terrace', 'Guided Treks'],
       image: 'assets/images/room-suite-real.jpg',
-      linkedHotelId: null,
+      linkedHotelId: 'serena-hunza',
       description: 'Warm timber suites overlooking Rakaposhi and Ultar peaks with organic apricot orchards.',
     },
     {
@@ -222,7 +222,7 @@
       rating: 4.7,
       amenities: ['Wi-Fi', 'Lake View', 'Bonfire'],
       image: 'assets/images/skardu-summit-peaks.jpg',
-      linkedHotelId: null,
+      linkedHotelId: 'shangrila-skardu',
       description: 'Serene mountain base near Upper Kachura Lake with stargazing deck and Balti hospitality.',
     },
     {
@@ -235,7 +235,7 @@
       rating: 4.8,
       amenities: ['Wi-Fi', 'Rooftop Pool', 'Valet'],
       image: 'assets/images/lahore-heritage-hotel.jpg',
-      linkedHotelId: null,
+      linkedHotelId: 'lahore-heritage',
       description: 'Mughal-inspired boutique luxury steps from Mall Road with courtyard dining and spa access.',
     },
   ];

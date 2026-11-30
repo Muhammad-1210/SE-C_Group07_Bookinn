@@ -42,7 +42,7 @@
 
   const activeSession = readSession();
   if (!activeSession) {
-    window.location.href = 'login.html';
+    window.location.href = 'login.html?redirect=profile.html';
     return;
   }
 

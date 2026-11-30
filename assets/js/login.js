@@ -227,7 +227,12 @@
         sessionStorage.setItem(USER_KEY, JSON.stringify(sessionUser));
       }
 
-      window.location.href = 'index.html';
+      const params = new URLSearchParams(window.location.search);
+      const redirectParam = params.get('redirect') || '';
+      const safeRedirect = /^[a-zA-Z0-9_./-]+\.html$/.test(redirectParam) && !redirectParam.includes('..')
+        ? redirectParam
+        : 'index.html';
+      window.location.href = safeRedirect;
     }, 1500);
   });
 

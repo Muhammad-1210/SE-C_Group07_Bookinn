@@ -135,12 +135,13 @@ button, input, select { font-family: inherit; }
 .nav-link {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 16px;
+  gap: 6px;
+  padding: 7px 11px;
   border-radius: var(--radius-pill);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: rgba(255,255,255,0.82);
+  white-space: nowrap;
   transition: var(--transition);
 }
 .nav-link:hover { color: #ffffff; background: rgba(255,255,255,0.18); }
@@ -648,6 +649,9 @@ button, input, select { font-family: inherit; }
 
 /* ── Responsive ──────────────────────────────────────────────────────── */
 @media (max-width: 960px) {
+  body { padding-bottom: 70px; }
+  .desktop-nav, .header-actions { display: none; }
+  .header-inner { justify-content: center; min-height: 62px; }
   .search-grid { grid-template-columns: repeat(2, 1fr); }
   .search-grid .btn-search-submit { grid-column: 1 / -1; }
   .listings-layout { grid-template-columns: 1fr; }
@@ -660,16 +664,6 @@ button, input, select { font-family: inherit; }
     padding-right: 0; padding-bottom: 14px;
   }
   .value-pillar:last-child { border-bottom: none; padding-bottom: 0; }
-}
-
-@media (max-width: 768px) {
-  body { padding-bottom: 70px; }
-  .desktop-nav, .header-actions { display: none; }
-  .header-inner { justify-content: center; min-height: 62px; }
-  .search-grid { grid-template-columns: 1fr; }
-  .hotel-card { grid-template-columns: 1fr; }
-  .hotel-card-media { height: 190px; min-height: 190px; }
-  .destinations-grid { grid-template-columns: 1fr; }
   .toast { bottom: 84px; left: 16px; right: 16px; text-align: center; }
 
   .mobile-bottom-nav {
@@ -704,4 +698,11 @@ button, input, select { font-family: inherit; }
     font-size: 0.65rem; font-weight: 700;
     display: inline-flex; align-items: center; justify-content: center;
   }
+}
+
+@media (max-width: 768px) {
+  .search-grid { grid-template-columns: 1fr; }
+  .hotel-card { grid-template-columns: 1fr; }
+  .hotel-card-media { height: 190px; min-height: 190px; }
+  .destinations-grid { grid-template-columns: 1fr; }
 }

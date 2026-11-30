@@ -15,7 +15,7 @@
   <!-- ═══════════ Header (Screen 1 Desktop / Screen 4 Mobile) ═══════════ -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="hotels.html" class="brand">
+      <a href="../index.html" class="brand">
         <span class="brand-mark">B</span>
         <span class="brand-text">
           <span class="brand-name">BookInn</span>
@@ -25,16 +25,20 @@
 
       <nav class="desktop-nav" aria-label="Main Navigation">
         <a href="../index.html" class="nav-link">Home</a>
-        <a href="hotels.html"       class="nav-link active" aria-current="page">Hotels</a>
+        <a href="hotels.html" class="nav-link active" aria-current="page">Hotels</a>
         <a href="destinations.html" class="nav-link">Destinations</a>
-        <a href="wishlist.html"     class="nav-link">
+        <a href="room-selection.html" class="nav-link">Rooms</a>
+        <a href="../offers.html" class="nav-link">Offers</a>
+        <a href="wishlist.html" class="nav-link">
           Wishlist
           <span class="wishlist-count-pill" data-wishlist-count>0</span>
         </a>
+        <a href="../my-bookings.html" class="nav-link">My Bookings</a>
+        <a href="../contact.html" class="nav-link">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <a href="../index.html" class="btn btn-white">Login</a>
+        <a href="../login.html" id="nav-account-btn" class="btn btn-white">Login</a>
       </div>
     </div>
   </header>
@@ -165,8 +169,11 @@
     <div class="container footer-inner">
       <span>BookInn &copy; 2026</span>
       <div class="footer-links">
+        <a href="../contact.html#about">About Us</a>
+        <a href="../offers.html">Offers</a>
+        <a href="../my-bookings.html">My Bookings</a>
         <a href="../contact.html">Contact</a>
-        <a href="../faq.html">FAQ</a>
+        <a href="../contact.html#faqs">FAQs</a>
       </div>
     </div>
   </footer>
@@ -226,7 +233,11 @@
             <span id="modal-hotel-price" class="price-amount"></span>
             <span class="price-unit">/ night</span>
           </div>
-          <button type="button" id="modal-save-btn" class="btn btn-save"></button>
+          <div class="card-actions">
+            <button type="button" id="modal-save-btn" class="btn btn-save"></button>
+            <a id="modal-details-link" href="hotel-details.html" class="btn btn-outline">Rooms &amp; Reviews</a>
+            <button type="button" id="modal-book-btn" class="btn btn-primary">Book Now</button>
+          </div>
         </div>
       </div>
     </div>

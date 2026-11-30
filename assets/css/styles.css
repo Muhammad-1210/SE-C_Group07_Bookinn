@@ -247,7 +247,7 @@ button {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(1.1rem, 2.2vw, 2rem);
+  gap: clamp(0.75rem, 1.4vw, 1.35rem);
 }
 
 .nav-link {
@@ -2017,7 +2017,7 @@ textarea.form-input {
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1024px) {
   .header-inner .nav-links,
   .header-inner .nav-account-pill {
     display: none;
